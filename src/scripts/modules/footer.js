@@ -43,7 +43,10 @@ export const initFooter = () => {
     backToTopButton.addEventListener('click', () => {
       window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: document.body.classList.contains('obw-v3') ||
+          (document.body.classList.contains('home-v3') && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+          ? 'auto'
+          : 'smooth'
       });
     });
   }

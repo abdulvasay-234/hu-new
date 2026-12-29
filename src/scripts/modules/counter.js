@@ -1,5 +1,5 @@
-export const initCounter = () => {
-  const counters = document.querySelectorAll('[data-counter], [data-counter-target]');
+export const initCounter = (root = document) => {
+  const counters = root.querySelectorAll('[data-counter], [data-counter-target]');
 
   const animateCounter = (counter) => {
     const rawTarget = counter.dataset.counterTarget ?? counter.dataset.counter ?? counter.textContent ?? '0';

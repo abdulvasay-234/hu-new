@@ -8,6 +8,21 @@ export const initManifesto = () => {
     return;
   }
 
+  const principles = section.querySelectorAll('[data-manifesto-principle]');
+  const activate = (active) => {
+    principles.forEach((principle) => {
+      principle.setAttribute('aria-pressed', String(principle === active));
+    });
+  };
+
+  principles.forEach((principle) => {
+    principle.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') activate(principle);
+    });
+    principle.addEventListener('focus', () => activate(principle));
+    principle.addEventListener('click', () => activate(principle));
+  });
+
   if (prefersReducedMotion()) {
     section.classList.add('is-visible');
     return;

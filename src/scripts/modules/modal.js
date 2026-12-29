@@ -31,7 +31,8 @@ export const initModal = () => {
       target.setAttribute('aria-hidden', 'false');
       document.body.classList.add('is-modal-open');
       activeModal = target;
-      lastTrigger = trigger;
+      const returnFocusSelector = trigger.getAttribute('data-modal-return-focus');
+      lastTrigger = returnFocusSelector ? document.querySelector(returnFocusSelector) || trigger : trigger;
       getFocusable(target)[0]?.focus();
     });
   });

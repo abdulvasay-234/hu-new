@@ -1,7 +1,6 @@
 import { galleryImageFileNames } from '../data/gallery-images-data.js';
 
 const getImagePath = (basePath, fileName) => `${basePath}${encodeURIComponent(fileName)}`;
-const LAZY_PLACEHOLDER = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 10"%3E%3C/svg%3E';
 const EAGER_IMAGE_COUNT_DEFAULT = 4;
 const EAGER_IMAGE_COUNT_MOBILE = 1;
 
@@ -28,15 +27,10 @@ const populateTrack = (track, fileNames, { basePath, altPrefix, constrained }) =
     const resolvedSrc = getImagePath(basePath, fileName);
     const shouldLoadEagerly = !isDuplicatedCopy && index < eagerImageCount;
 
+    image.src = resolvedSrc;
+    image.loading = shouldLoadEagerly ? 'eager' : 'lazy';
     if (shouldLoadEagerly) {
-      image.src = resolvedSrc;
-      image.loading = 'eager';
       image.fetchPriority = index < 2 ? 'high' : 'auto';
-    } else {
-      image.src = LAZY_PLACEHOLDER;
-      image.dataset.src = resolvedSrc;
-      image.dataset.lazy = 'true';
-      image.loading = 'lazy';
     }
 
     image.decoding = 'async';

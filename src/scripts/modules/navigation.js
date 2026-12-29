@@ -109,6 +109,9 @@ export const initNavigation = () => {
     }
 
     const focusable = getFocusableElements(siteNav);
+    if (document.body.classList.contains('home-v3') && navToggle) {
+      focusable.push(navToggle);
+    }
     if (!focusable.length) {
       return;
     }
@@ -195,7 +198,7 @@ export const initNavigation = () => {
     currentLink?.setAttribute('aria-current', 'page');
   };
 
-  if (navList) {
+  if (navList && !navList.hasAttribute('data-nav-static')) {
     navList.innerHTML = primaryNavigation
       .map((item) => {
         const linkClasses = ['site-nav__link'];
@@ -213,6 +216,9 @@ export const initNavigation = () => {
   if (!navToggle || !siteNav) return;
 
   navToggle.addEventListener('click', toggleNavigation);
+  if (document.body.classList.contains('home-v3')) {
+    navToggle.setAttribute('data-nav-initialized', '');
+  }
 
   siteNav.addEventListener('click', (event) => {
     const target = event.target;

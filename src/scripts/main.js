@@ -47,6 +47,11 @@ const featureLoaders = [
     exportName: 'initGallery'
   },
   {
+    selector: '[data-home-community-stats]',
+    importer: () => import('./modules/home-community-stats.js'),
+    exportName: 'initHomeCommunityStats'
+  },
+  {
     selector: '[data-counter], [data-counter-target]',
     importer: () => import('./modules/counter.js'),
     exportName: 'initCounter'
@@ -92,14 +97,14 @@ const featureLoaders = [
     exportName: 'initFinalCta'
   },
   {
-    selector: '.hero',
+    selector: 'body:not(.home-v3) .hero, .home-v3 [data-hero-gallery-image]',
     importer: () => import('./modules/hero.js'),
     exportName: 'initHero'
   },
   {
-    selector: '[data-obw-countdown]',
-    importer: () => import('./modules/open-build-week.js'),
-    exportName: 'initOpenBuildWeek'
+    selector: '[data-home-belong]',
+    importer: () => import('./modules/home-belong.js'),
+    exportName: 'initHomeBelong'
   },
   {
     selector: '[data-copy-hex]',
@@ -146,7 +151,7 @@ const initPageFeatures = async () => {
 };
 
 const ensureSmoothScroll = () => {
-  if (isSmoothScrollReady) {
+  if (isSmoothScrollReady || document.body.classList.contains('obw-v3')) {
     return Promise.resolve();
   }
 
@@ -199,6 +204,10 @@ const bootstrap = async () => {
 
   initLazyLoading();
   initAnimations(page);
+
+  if (document.body.classList.contains('home-v3')) {
+    return;
+  }
 
   const settleInitialPosition = async () => {
     scrollToHashTarget();

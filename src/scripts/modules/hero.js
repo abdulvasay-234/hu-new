@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { prefersReducedMotion } from '../utils/media-query.js';
 import { galleryImageFileNames } from '../data/gallery-images-data.js';
+import { toSiteHref } from '../utils/site-path.js';
 
 const getHeroImagePath = (basePath, fileName) => `${basePath}${encodeURIComponent(fileName)}`;
 
@@ -8,7 +9,7 @@ const hydrateHeroGalleryImages = () => {
   const heroImages = document.querySelectorAll('[data-hero-gallery-image]');
 
   heroImages.forEach((image, elementIndex) => {
-    const basePath = image.dataset.heroBasePath || './Images/gallery/';
+    const basePath = toSiteHref(image.dataset.heroBasePath || './images/gallery-optimized/');
     const fallbackIndex = Number.parseInt(image.dataset.heroImageIndex ?? `${elementIndex}`, 10);
     const normalizedIndex = Number.isNaN(fallbackIndex)
       ? 0
@@ -30,7 +31,7 @@ export const initHero = () => {
 
   const hero = document.querySelector('.hero');
 
-  if (!hero || prefersReducedMotion()) {
+  if (!hero || document.body.classList.contains('home-v3') || prefersReducedMotion()) {
     return;
   }
 
@@ -61,9 +62,15 @@ export const initHero = () => {
     .from(eyebrow, { autoAlpha: 0, y: 12, duration: 0.45 })
     .from(title, { autoAlpha: 0, y: 28, duration: 0.7 }, '-=0.1')
     .from(text, { autoAlpha: 0, y: 16, duration: 0.5 }, '-=0.35')
-    .from(actions, { autoAlpha: 0, y: 14, duration: 0.45 }, '-=0.3')
-    .from(highlights, { autoAlpha: 0, y: 12, duration: 0.45, stagger: 0.08 }, '-=0.25')
-    .from(visual, { autoAlpha: 0, y: 24, duration: 0.8 }, '-=0.7');
+    .from(actions, { autoAlpha: 0, y: 14, duration: 0.45 }, '-=0.3');
+
+  if (highlights.length) {
+    timeline.from(highlights, { autoAlpha: 0, y: 12, duration: 0.45, stagger: 0.08 }, '-=0.25');
+  }
+
+  if (visual) {
+    timeline.from(visual, { autoAlpha: 0, y: 24, duration: 0.8 }, '-=0.7');
+  }
 
   window.setTimeout(ensureVisualVisible, 700);
 

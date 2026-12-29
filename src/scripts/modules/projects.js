@@ -1,5 +1,6 @@
 import { projectsData, projectFilters } from '../data/projects-data.js';
 import { setPageMetadata } from '../services/seo.js';
+import { toSiteHref } from '../utils/site-path.js';
 
 const escapeHtml = (value) => String(value ?? '')
   .replace(/&/g, '&amp;')
@@ -170,10 +171,71 @@ const renderProjectList = (projects, gridTarget) => {
   gridTarget.innerHTML = projects.map((project, index) => renderProjectCard(project, index)).join('');
 };
 
-const renderProjectsSection = (section) => {
+const renderHomeProject = (project, index) => {
+  const links = buildProjectLinks(project, 'Case Study');
+  const builders = project.builders ?? [];
+  const technologies = project.technologies ?? [];
+
+  return `
+    <article class="home-project${index === 0 ? ' home-project--featured' : ''}" data-project-card data-project-filter="${escapeHtml(project.filter || 'all')}">
+      <p class="home-project__number">${String(index + 1).padStart(2, '0')}</p>
+      <div class="home-project__main">
+        <h3>${escapeHtml(project.title)}</h3>
+        ${project.description ? `<p>${escapeHtml(project.description)}</p>` : ''}
+      </div>
+      <div class="home-project__details">
+        ${technologies.length ? `<p><span>Stack</span> ${escapeHtml(technologies.join(', '))}</p>` : ''}
+        ${builders.length ? `<p><span>Built by</span> ${escapeHtml(builders.join(', '))}</p>` : ''}
+        ${links.map((action) => `<a href="${escapeHtml(action.external ? action.href : toSiteHref(action.href))}"${action.external ? ' target="_blank" rel="noreferrer noopener"' : ''}>${escapeHtml(action.label)} <span aria-hidden="true">↗</span></a>`).join('')}
+      </div>
+    </article>
+  `;
+};
+
+const renderHomeProjects = (section) => {
   const filtersTarget = section.querySelector('[data-project-filters]');
   const gridTarget = section.querySelector('[data-project-grid]');
-  const orderedProjects = [...projectsData].sort((a, b) => Number(b.featured) - Number(a.featured));
+  const emptyTarget = section.querySelector('[data-project-empty]');
+  const projects = projectsData.filter((project) => project.verified === true)
+    .sort((a, b) => Number(b.featured) - Number(a.featured));
+
+  if (!filtersTarget || !gridTarget || !emptyTarget || !projects.length) {
+    return;
+  }
+
+  filtersTarget.hidden = false;
+  emptyTarget.hidden = true;
+  filtersTarget.innerHTML = projectFilters.map((filter) => renderFilterButton(filter, 'all')).join('');
+
+  const render = (filter) => {
+    const filtered = filter === 'all' ? projects : projects.filter((project) => project.filter === filter);
+    gridTarget.innerHTML = filtered.length
+      ? filtered.map(renderHomeProject).join('')
+      : '<p class="home-projects__no-results">No projects in this category yet.</p>';
+    filtersTarget.querySelectorAll('[data-project-filter-control]').forEach((button) => {
+      const active = button.dataset.projectFilterControl === filter;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  };
+
+  filtersTarget.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-project-filter-control]');
+    if (trigger) render(trigger.dataset.projectFilterControl);
+  });
+
+  render('all');
+};
+
+const renderProjectsSection = (section) => {
+  if (section.classList.contains('home-projects')) {
+    renderHomeProjects(section);
+    return;
+  }
+
+  const filtersTarget = section.querySelector('[data-project-filters]');
+  const gridTarget = section.querySelector('[data-project-grid]');
+  const orderedProjects = projectsData.filter((project) => !project.stub).sort((a, b) => Number(b.featured) - Number(a.featured));
   const state = { activeFilter: 'all' };
 
   const getFilteredProjects = () => {
@@ -220,7 +282,7 @@ const renderDetailActions = (project) => {
   }
 
   return actions.map((action) => `
-    <a class="button ${action.external ? 'button--secondary' : 'button--primary'}" href="${escapeHtml(action.href)}"${action.external ? ' target="_blank" rel="noreferrer noopener"' : ''}>
+    <a class="button ${action.external ? 'button--secondary' : 'button--primary'}" href="${escapeHtml(action.external ? action.href : toSiteHref(action.href))}"${action.external ? ' target="_blank" rel="noreferrer noopener"' : ''}>
       <span data-lucide="${escapeHtml(action.icon)}" aria-hidden="true"></span>
       <span>${escapeHtml(action.label)}</span>
     </a>
@@ -229,7 +291,7 @@ const renderDetailActions = (project) => {
 
 const renderScreenshot = (item, projectTitle, index) => `
   <figure class="project-detail__shot card">
-    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt || `${projectTitle} screenshot ${index + 1}`)}" loading="lazy" decoding="async" />
+    <img src="${escapeHtml(toSiteHref(item.image))}" alt="${escapeHtml(item.alt || `${projectTitle} image ${index + 1}`)}" loading="lazy" decoding="async" />
   </figure>
 `;
 
@@ -243,7 +305,7 @@ const renderRelatedProject = (project) => `
 
 const initProjectDetailPage = (detailNode) => {
   const slug = normalizeSlug(detailNode.dataset.projectSlug || '');
-  const project = projectsData.find((item) => item.slug === slug);
+  const project = projectsData.find((item) => item.slug === slug && !item.stub);
 
   if (!project) {
     detailNode.innerHTML = '<article class="card projects-showcase__empty"><h2>Project not found</h2><p>This project link is no longer available.</p><a class="button button--primary" href="../../">Back to Home</a></article>';
@@ -252,9 +314,10 @@ const initProjectDetailPage = (detailNode) => {
 
   const relatedProjects = projectsData.filter((item) => (project.relatedProjectIds || []).includes(item.id)).slice(0, 3);
   const detailThemeStyle = getProjectVisualThemeStyle(project, 0);
+  // TODO: Replace event photos with verified project screenshots when available.
   const screenshotItems = project.screenshots?.length
     ? project.screenshots
-    : [{ image: '../../Images/gallery/2SP00516.jpg', alt: `${project.title} preview` }];
+    : [{ image: './images/gallery-optimized/2SP00516.jpg', alt: 'HackUnion community event.' }];
 
   const detailMarkup = `
     <section class="section project-detail__hero" aria-labelledby="project-detail-title">
@@ -318,8 +381,8 @@ const initProjectDetailPage = (detailNode) => {
     <section class="section" aria-labelledby="project-shots-title">
       <div class="container container--wide">
         <div class="section-header" data-animate>
-          <p class="section-header__eyebrow">Screenshots</p>
-          <h2 id="project-shots-title" class="section-header__title">Project Views</h2>
+          <p class="section-header__eyebrow">HackUnion events</p>
+          <h2 id="project-shots-title" class="section-header__title">Community Moments</h2>
         </div>
         <div class="project-detail__shots" data-stagger>
           ${screenshotItems.map((item, index) => renderScreenshot(item, project.title, index)).join('')}

@@ -1,37 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home-page">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="HackUnion is a builder-first technology community for developers, designers, AI engineers, founders, and open source contributors." />
     <meta name="theme-color" content="#090D14" />
-    <link rel="canonical" href="https://vasay.github.io/HU-New/" />
-    <meta property="og:title" content="HackUnion v2" />
+    <link rel="canonical" href="https://hackunion.in/" />
+    <meta property="og:title" content="HackUnion | Build together. Grow together." />
     <meta property="og:description" content="HackUnion is a builder-first technology community for developers, designers, AI engineers, founders, and open source contributors." />
-    <meta property="og:image" content="https://vasay.github.io/HU-New/og/hackunion-home.svg" />
-    <meta property="og:url" content="https://vasay.github.io/HU-New/" />
+    <meta property="og:image" content="https://hackunion.in/og/hackunion-home.svg" />
+    <meta property="og:url" content="https://hackunion.in/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="HackUnion v2" />
+    <meta name="twitter:title" content="HackUnion | Build together. Grow together." />
     <meta name="twitter:description" content="HackUnion is a builder-first technology community for developers, designers, AI engineers, founders, and open source contributors." />
-    <meta name="twitter:image" content="https://vasay.github.io/HU-New/og/hackunion-home.svg" />
+    <meta name="twitter:image" content="https://hackunion.in/og/hackunion-home.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet" />
+    <noscript>
+      <style>
+        @media (max-width: 1023px) {
+          .home-v3 .site-header__inner { flex-wrap: wrap; }
+          .home-v3 .site-nav { position: static !important; display: block !important; visibility: visible !important; opacity: 1 !important; transform: none !important; width: 100% !important; max-width: 100% !important; flex-basis: 100%; padding: 1rem 0 !important; }
+          .home-v3 .site-nav__list { display: flex !important; flex-wrap: wrap; flex-direction: row !important; gap: .5rem 1rem !important; }
+          .home-v3 .site-nav__list a { font-size: 1rem !important; }
+          .home-v3 .site-nav__mobile-actions { display: block !important; }
+          .home-v3 .nav-toggle { display: none !important; }
+        }
+      </style>
+    </noscript>
     <link rel="stylesheet" href="./styles/site.css" />
+    <link rel="stylesheet" href="./src/styles/pages/home-editorial.scss" />
+    <link rel="stylesheet" href="./src/styles/pages/home-foundation.scss" />
+    <link rel="stylesheet" href="./src/styles/pages/home-top.scss" />
+    <link rel="stylesheet" href="./src/styles/pages/home-community.scss" />
+    <link rel="stylesheet" href="./src/styles/pages/home-finale.scss" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./favicon_io/HU/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon_io/HU/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon_io/HU/favicon-16x16.png" />
-    <title>HackUnion v2</title>
+    <title>HackUnion | Build together. Grow together.</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "HackUnion",
-        "url": "https://vasay.github.io/HU-New/",
+        "url": "https://hackunion.in/",
         "description": "A builder-first technology community for developers, designers, AI engineers, founders, and open source contributors.",
-        "logo": "https://vasay.github.io/HU-New/favicon/favicon.svg"
+        "logo": "https://hackunion.in/favicon/favicon.svg"
       }
     </script>
   </head>
-  <body data-page="shared">
+  <body class="editorial-home home-v3" data-page="shared" data-seo-title="HackUnion | Build together. Grow together." data-seo-url="https://hackunion.in/" data-seo-image="https://hackunion.in/og/hackunion-home.svg">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-shell">
       <header class="site-header" data-site-header>
@@ -44,31 +64,19 @@
             </span>
           </a>
           <nav class="site-nav" id="site-navigation" aria-label="Primary" data-site-nav>
-            <ul class="site-nav__list" data-nav-list>
+            <ul class="site-nav__list" data-nav-list data-nav-static>
               <li><a class="site-nav__link" href="./">Home</a></li>
+              <li><a class="site-nav__link" href="./blogs/">Blogs</a></li>
               <li><a class="site-nav__link" href="#experiences">Events</a></li>
-              <li><a class="site-nav__link site-nav__link--highlight" href="./openbuildweek/">OpenBuild Week</a></li>
+              <li><a class="site-nav__link" href="./openbuildweek/">OpenBuild Week</a></li>
+              <li><a class="site-nav__link" href="./about/">About</a></li>
             </ul>
             <div class="site-nav__mobile-actions">
-              <button class="theme-toggle theme-toggle--mobile button button--ghost" type="button" aria-label="Activate dark theme" aria-pressed="false" data-theme-toggle>
-                <span class="theme-toggle__glyph" aria-hidden="true">
-                  <span class="theme-toggle__sun"></span>
-                  <span class="theme-toggle__moon"></span>
-                </span>
-                <span class="theme-toggle__text" data-theme-toggle-text>Dark mode</span>
-              </button>
-              <a class="button button--primary" href="#community-links-modal" data-modal-open="#community-links-modal" aria-controls="community-links-modal">Join Community</a>
+              <a class="button button--primary" href="./socials/" data-modal-open="#community-links-modal" data-modal-return-focus="[data-nav-toggle]" aria-controls="community-links-modal">Join Community</a>
             </div>
           </nav>
           <div class="site-header__actions">
-            <button class="theme-toggle button button--ghost" type="button" aria-label="Activate dark theme" aria-pressed="false" data-theme-toggle>
-              <span class="theme-toggle__glyph" aria-hidden="true">
-                <span class="theme-toggle__sun"></span>
-                <span class="theme-toggle__moon"></span>
-              </span>
-              <span class="theme-toggle__text" data-theme-toggle-text>Dark mode</span>
-            </button>
-            <a class="button button--primary site-header__cta" href="#community-links-modal" data-modal-open="#community-links-modal" aria-controls="community-links-modal">Join Community</a>
+            <a class="button button--primary site-header__cta" href="./socials/" data-modal-open="#community-links-modal" aria-controls="community-links-modal">Join Community</a>
           </div>
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation menu" data-nav-toggle>
             <span class="nav-toggle__box" aria-hidden="true">
@@ -85,197 +93,241 @@
       </header>
 
       <main id="main-content" class="site-main">
-        <section class="hero hero--landscape section" aria-labelledby="hero-title">
-          <div class="hero__backdrop" aria-hidden="true"></div>
-          <figure class="hero__visual hero__visual--landscape" role="img" aria-label="HackUnion community members collaborating during a live build session">
-            <img
-              src="./images/hero-section-optimized.jpg"
-              alt="HackUnion community members collaborating during a live build session"
-            />
+        <section class="hero home-hero theme-ivory" aria-labelledby="hero-title">
+          <div class="home-hero__split">
+            <div class="home-hero__copy" data-animate="fade-up">
+              <p class="hero__eyebrow home-label">A builder-first community</p>
+              <h1 id="hero-title" class="hero__title">Build <em>together.</em><br /> Grow <em>together.</em></h1>
+              <p class="hero__text home-copy">A community for curious minds, creative builders and people who believe in making things happen.</p>
+              <div class="hero__actions home-hero__actions">
+                <a class="home-hero__primary" href="./socials/" data-modal-open="#community-links-modal" aria-controls="community-links-modal">Join the Community <span aria-hidden="true">↗</span></a>
+                <a class="home-hero__secondary" href="#experiences">Explore What We Do <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+            <div class="hero__visual home-hero__visual">
+              <figure class="home-hero__photo">
+                <div class="home-hero__image-frame"><img src="./images/gallery-optimized/2SP00621.jpg" alt="HackUnion participants working together on laptops" width="1400" height="875" loading="eager" fetchpriority="high" /></div>
+                <figcaption>Heads down, laptops open.</figcaption>
+              </figure>
+              <figure class="home-hero__inset">
+                <img src="./images/gallery-optimized/2SP01508.jpg" alt="HackUnion participants at a community event" width="1400" height="875" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+          <figure class="home-hero__panorama">
+            <img src="./images/hero-section-optimized.jpg" alt="HackUnion community members gathered for a group photograph" width="1800" height="763" loading="lazy" />
           </figure>
-          <div class="container container--wide hero__inner">
-            <div class="hero__content stack stack--lg">
-              <p class="eyebrow hero__eyebrow">Builder-first technology community</p>
-              <h1 id="hero-title" class="hero__title">Build faster with people who ship.</h1>
-              <p class="hero__text">HackUnion is where developers, designers, AI engineers, founders, and open source contributors turn ideas into shipped products, visible portfolios, and long-term momentum.</p>
-              <div class="hero__actions">
-                <a class="button button--primary" href="#community-links-modal" data-modal-open="#community-links-modal" aria-controls="community-links-modal">Join the Community <span data-lucide="arrow-right"></span></a>
-                <a class="button button--secondary" href="#experiences">Explore Experiences</a>
+        </section>
+
+        <section class="home-about theme-ink home-section" aria-labelledby="editorial-about-title">
+          <div id="manifesto" class="editorial-wrap home-about__layout">
+            <div class="home-about__copy" data-animate="fade-up">
+              <p class="home-label">01 / About HackUnion</p>
+              <h2 id="editorial-about-title">Good things happen when we <em>make room</em> for each other.</h2>
+              <div class="home-about__text">
+                <p class="home-copy">Many people are interested in technology. Fewer have a place to practise it, find people to build with, or take that first step.</p>
+                <p class="home-copy">HackUnion is a place to start, try things and share unfinished work with a community that keeps showing up.</p>
               </div>
+              <a class="home-about__link" href="./blogs/why-i-started-hackunion/">Read why it started <span aria-hidden="true">↗</span></a>
             </div>
+            <figure class="home-about__photo" data-animate="fade-up">
+              <img src="./images/gallery-optimized/2SP00479.jpg" alt="Two people at the OpenBuild Week welcome desk" width="1400" height="875" loading="lazy" />
+            </figure>
           </div>
         </section>
 
-        <section id="manifesto" class="section manifesto" aria-labelledby="manifesto-title" data-manifesto-section>
-          <div class="container container--wide manifesto__inner">
-            <div class="manifesto__copy">
-              <div class="manifesto__split">
-                <div class="manifesto__intro stack stack--sm">
-                  <p class="eyebrow manifesto__eyebrow">BUILDER MANIFESTO</p>
-                  <h2 id="manifesto-title" class="manifesto__title">Built for people who ship together.</h2>
-                  <p class="manifesto__text manifesto__text--lead">HackUnion is where developers, designers, founders, AI engineers, and creators build in public through real experiences, real projects, and open collaboration.</p>
-                </div>
-
-                <div class="manifesto__panel card">
-                  <div class="manifesto__panel-head">
-                    <p class="manifesto__panel-label">FIVE PRINCIPLES</p>
-                    <p class="manifesto__panel-state" aria-hidden="true"><span></span> protocol online</p>
-                  </div>
-                  <ol class="manifesto__principles" aria-label="HackUnion principles">
-                    <li class="manifesto__principle" tabindex="0">
-                      <span class="manifesto__principle-index">01</span>
-                      <div class="manifesto__principle-body">
-                        <span class="manifesto__principle-text">Build in public.</span>
-                        <span class="manifesto__principle-mode">protocol.publish</span>
-                      </div>
-                      <span class="manifesto__principle-signal" aria-hidden="true"><span></span><span></span><span></span></span>
-                    </li>
-                    <li class="manifesto__principle" tabindex="0">
-                      <span class="manifesto__principle-index">02</span>
-                      <div class="manifesto__principle-body">
-                        <span class="manifesto__principle-text">Learn by doing.</span>
-                        <span class="manifesto__principle-mode">protocol.iterate</span>
-                      </div>
-                      <span class="manifesto__principle-signal" aria-hidden="true"><span></span><span></span><span></span></span>
-                    </li>
-                    <li class="manifesto__principle" tabindex="0">
-                      <span class="manifesto__principle-index">03</span>
-                      <div class="manifesto__principle-body">
-                        <span class="manifesto__principle-text">Share the work early.</span>
-                        <span class="manifesto__principle-mode">protocol.broadcast</span>
-                      </div>
-                      <span class="manifesto__principle-signal" aria-hidden="true"><span></span><span></span><span></span></span>
-                    </li>
-                    <li class="manifesto__principle" tabindex="0">
-                      <span class="manifesto__principle-index">04</span>
-                      <div class="manifesto__principle-body">
-                        <span class="manifesto__principle-text">Collaborate openly.</span>
-                        <span class="manifesto__principle-mode">protocol.pair</span>
-                      </div>
-                      <span class="manifesto__principle-signal" aria-hidden="true"><span></span><span></span><span></span></span>
-                    </li>
-                    <li class="manifesto__principle" tabindex="0">
-                      <span class="manifesto__principle-index">05</span>
-                      <div class="manifesto__principle-body">
-                        <span class="manifesto__principle-text">Ship what matters.</span>
-                        <span class="manifesto__principle-mode">protocol.deploy</span>
-                      </div>
-                      <span class="manifesto__principle-signal" aria-hidden="true"><span></span><span></span><span></span></span>
-                    </li>
-                  </ol>
-                </div>
-              </div>
-
+        <section class="home-belong theme-cyan home-section" aria-labelledby="belong-title" data-home-belong>
+          <div class="editorial-wrap">
+            <div data-animate="fade-up">
+              <p class="home-label">02 / Who belongs here</p>
+              <h2 id="belong-title">Come as you are.<br />Leave having built something.</h2>
             </div>
-
-            <div class="projects-showcase" id="projects" data-projects-section>
-              <header class="section-header projects-showcase__header" data-animate>
-                <p class="section-header__eyebrow">Built by the community</p>
-                <h3 class="section-header__title">Things We&apos;ve Built</h3>
-                <p class="section-header__text">Real projects, experiments, tools, and ideas built by HackUnion builders.</p>
-              </header>
-
-              <nav class="projects-showcase__filters" aria-label="Project categories" data-project-filters></nav>
-
-              <div class="projects-showcase__grid" data-project-grid data-stagger aria-label="HackUnion community project showcase"></div>
-            </div>
+            <ul class="home-belong__list" aria-label="People in our community" data-animate="fade-up">
+              <li><button type="button" data-belong-description="Build and share code alongside other developers." aria-describedby="belong-response">Developers</button></li>
+              <li><button type="button" data-belong-description="Bring ideas to life through design and collaboration." aria-describedby="belong-response">Designers</button></li>
+              <li><button type="button" data-belong-description="Take a first step and learn by trying things out." aria-describedby="belong-response">Beginners</button></li>
+              <li><button type="button" data-belong-description="Meet people and put what you are learning into practice." aria-describedby="belong-response">Students</button></li>
+              <li><button type="button" data-belong-description="Explore an idea with people who like making things." aria-describedby="belong-response">Entrepreneurs</button></li>
+              <li><button type="button" data-belong-description="Share your work and contribute in the open." aria-describedby="belong-response">Open-source contributors</button></li>
+              <li><button type="button" data-belong-description="Shape ideas with builders from different backgrounds." aria-describedby="belong-response">Product thinkers</button></li>
+              <li><button type="button" data-belong-description="Bring your questions and discover something new." aria-describedby="belong-response">Curious learners</button></li>
+            </ul>
+            <p id="belong-response" class="home-belong__response" aria-live="polite" aria-atomic="true">Choose a label to see how you can take part.</p>
           </div>
         </section>
 
-        <section id="experiences" class="section experiences" aria-label="HackUnion experiences" data-experiences-section>
-          <div class="container container--wide experiences__inner">
-            <header class="section-header experiences__header" data-animate>
-              <p class="section-header__eyebrow">Experience formats</p>
-              <h2 class="section-header__title">How We Build Together</h2>
-              <p class="section-header__text">From hackathons and focused hack days to open building and community meetups, HackUnion creates different ways for builders to learn, collaborate, and ship.</p>
+        <section id="experiences" class="home-experiences theme-ivory home-section" aria-labelledby="experiences-title" data-experiences-section>
+          <div class="editorial-wrap">
+            <header class="home-experiences__header" data-animate="fade-up">
+              <p class="home-label">03 / What we do</p>
+              <h2 id="experiences-title">How we build together.</h2>
+              <p class="home-copy">Different ways to meet, make things and learn alongside each other.</p>
             </header>
-
-            <div class="experiences__grid" data-experience-grid aria-label="HackUnion experience formats"></div>
-
-            <div class="experiences__actions" data-animate>
-              <a class="button button--primary experiences__explore-all" href="./openbuildweek/" aria-label="Explore all HackUnion events">
-                <span>Explore All Events</span>
-                <span aria-hidden="true">→</span>
-              </a>
+            <!-- Fallback content mirrors experiences-data.js when scripts cannot run. -->
+            <div class="home-experiences__rows" data-experience-grid aria-label="HackUnion experience formats">
+              <article class="home-experience home-experience--flagship" aria-labelledby="builders-day-title">
+                <div class="home-experience__copy"><p class="home-experience__number"><span>01</span> HACKATHON</p><h3 id="builders-day-title">Builders Day</h3><p class="home-copy">HackUnion's larger hackathon experience where teams come together to build, experiment, and solve problems.</p><a href="./openbuildweek/">Explore Builders Day <span aria-hidden="true">↗</span></a></div>
+                <figure class="home-experience__photo"><div class="home-experience__image-frame"><img src="./images/gallery-optimized/2SP00716.jpg" alt="Participants gathered in a computer lab." width="1400" height="875" loading="lazy" decoding="async" /></div><figcaption>A community moment.</figcaption></figure>
+              </article>
+              <article class="home-experience" aria-labelledby="builders-guild-title">
+                <div class="home-experience__copy"><p class="home-experience__number"><span>02</span> HACK DAY</p><h3 id="builders-guild-title">Builders Guild</h3><p class="home-copy">A smaller, focused building experience for builders to spend time making, experimenting, and shipping together.</p><a href="./openbuildweek/">Explore Builders Guild <span aria-hidden="true">↗</span></a></div>
+                <figure class="home-experience__photo"><div class="home-experience__image-frame"><img src="./images/gallery-optimized/2SP01669.jpg" alt="A group standing together in a computer lab." width="1400" height="875" loading="lazy" decoding="async" /></div><figcaption>A community moment.</figcaption></figure>
+              </article>
+              <article class="home-experience" aria-labelledby="open-build-week-title">
+                <div class="home-experience__copy"><p class="home-experience__number"><span>03</span> OPEN BUILDING</p><h3 id="open-build-week-title">OpenBuild Week</h3><p class="home-copy">An open-building experience where the community builds, shares progress, learns together, and contributes openly.</p><a href="./obw/">Explore OpenBuild Week <span aria-hidden="true">↗</span></a></div>
+                <figure class="home-experience__photo"><div class="home-experience__image-frame"><img src="./images/gallery-optimized/2SP00513.jpg" alt="Participants posing together beside an OpenBuild Week display." width="1400" height="875" loading="lazy" decoding="async" /></div><figcaption>A community moment.</figcaption></figure>
+              </article>
+              <article class="home-experience" aria-labelledby="community-meetups-title">
+                <div class="home-experience__copy"><p class="home-experience__number"><span>04</span> COMMUNITY</p><h3 id="community-meetups-title">Community Meetups</h3><p class="home-copy">Smaller gatherings where builders meet, exchange ideas, share work, and stay connected with the community.</p><a href="./openbuildweek/">Explore Meetups <span aria-hidden="true">↗</span></a></div>
+                <figure class="home-experience__photo"><div class="home-experience__image-frame"><img src="./images/gallery-optimized/2SP00516.jpg" alt="A wristband being fitted at a welcome table." width="1400" height="875" loading="lazy" decoding="async" /></div><figcaption>A community moment.</figcaption></figure>
+              </article>
+              <article class="home-experience" aria-labelledby="workshops-title">
+                <div class="home-experience__copy"><p class="home-experience__number"><span>05</span> LEARNING</p><h3 id="workshops-title">Workshops</h3><p class="home-copy">Hands-on technical sessions designed to help builders learn tools, technologies, and practical skills.</p><a href="./openbuildweek/">Explore Workshops <span aria-hidden="true">↗</span></a></div>
+                <figure class="home-experience__photo"><div class="home-experience__image-frame"><img src="./images/gallery-optimized/2SP00731.jpg" alt="A speaker presenting beside a screen." width="1400" height="875" loading="lazy" decoding="async" /></div><figcaption>A community moment.</figcaption></figure>
+              </article>
+              <article class="home-experience" aria-labelledby="hackathons-title">
+                <div class="home-experience__copy"><p class="home-experience__number"><span>06</span> BUILD TOGETHER</p><h3 id="hackathons-title">Hackathons</h3><p class="home-copy">Builders come together to explore ideas and make projects as a team.</p></div>
+                <figure class="home-experience__photo"><div class="home-experience__image-frame"><img src="./images/gallery-optimized/2SP00716.jpg" alt="Participants gathered in a computer lab." width="1400" height="875" loading="lazy" decoding="async" /></div><figcaption>A community moment.</figcaption></figure>
+              </article>
+              <article class="home-experience" aria-labelledby="open-source-collaborations-title">
+                <div class="home-experience__copy"><p class="home-experience__number"><span>07</span> OPEN SOURCE</p><h3 id="open-source-collaborations-title">Open-source collaborations</h3><p class="home-copy">Builders share work and contribute openly with the community.</p></div>
+                <figure class="home-experience__photo"><div class="home-experience__image-frame"><img src="./images/gallery-optimized/SPC02777.jpg" alt="A speaker presenting in front of an OpenBuild Week screen." width="1400" height="875" loading="lazy" decoding="async" /></div><figcaption>A community moment.</figcaption></figure>
+              </article>
             </div>
+            <a class="home-experiences__more" href="./openbuildweek/">Explore OpenBuild Week <span aria-hidden="true">↗</span></a>
           </div>
-        </section>
-
-        <section id="community" class="section community-action" aria-labelledby="community-title" aria-describedby="community-intro" data-community-action-section>
-          <div class="container container--wide community-action__inner">
-            <div class="section-header community-action__header" data-animate>
-              <p class="section-header__eyebrow">BUILT IN NUMBERS</p>
-              <h2 id="community-title" class="section-header__title">Real work. Real people. Real momentum.</h2>
-              <p id="community-intro" class="section-header__text">A growing community turning ideas into projects, events, and opportunities.</p>
-            </div>
-
-            <section class="community-impact-report" aria-label="HackUnion proof of work metrics" data-animate>
-              <div class="community-impact-report__stats" role="list" aria-label="HackUnion impact by the numbers">
-                <article class="community-impact-report__card" role="listitem">
-                  <p class="community-impact-report__value" data-counter-target="1500" data-counter-suffix="+" data-counter-duration="1400">1500+</p>
-                  <h3 class="community-impact-report__label">Builders Reached</h3>
-                  <p class="community-impact-report__detail">Across workshops and community programs.</p>
-                </article>
-
-                <article class="community-impact-report__card" role="listitem">
-                  <p class="community-impact-report__value" data-counter-target="60" data-counter-suffix="+" data-counter-duration="1100">60+</p>
-                  <h3 class="community-impact-report__label">Sessions</h3>
-                  <p class="community-impact-report__detail">Workshops, hackathons, and tech sessions.</p>
-                </article>
-
-                <article class="community-impact-report__card" role="listitem">
-                  <p class="community-impact-report__value" data-counter-target="15" data-counter-suffix="+" data-counter-duration="1000">15+</p>
-                  <h3 class="community-impact-report__label">Projects Built</h3>
-                  <p class="community-impact-report__detail">Built through public, hands-on collaboration.</p>
-                </article>
-
-                <article class="community-impact-report__card" role="listitem">
-                  <p class="community-impact-report__value" data-counter-target="15" data-counter-suffix="+" data-counter-duration="1000">15+</p>
-                  <h3 class="community-impact-report__label">Partnerships</h3>
-                  <p class="community-impact-report__detail">Industry and community collaborators onboarded.</p>
-                </article>
-
-                <article class="community-impact-report__card" role="listitem">
-                  <p class="community-impact-report__value" data-counter-target="10" data-counter-suffix="+" data-counter-duration="950">10+</p>
-                  <h3 class="community-impact-report__label">Events</h3>
-                  <p class="community-impact-report__detail">Community experiences delivered with builders.</p>
-                </article>
+          <div class="home-photo-strip">
+            <div class="editorial-wrap home-photo-strip__heading">
+              <p class="home-label">Community, in moments</p>
+              <div class="home-photo-strip__controls">
+                <p>Scroll to explore <span aria-hidden="true">→</span></p>
+                <button class="home-photo-strip__pause" type="button" data-photo-strip-pause aria-pressed="false" hidden>Pause auto-scroll</button>
               </div>
-
-              <a class="community-impact-report__link" href="./projects/" aria-label="See HackUnion projects">See what we&apos;ve built <span aria-hidden="true">→</span></a>
-            </section>
+            </div>
+            <!-- TODO: Confirm event captions and photo attribution before naming individual events. -->
+            <div class="home-photo-strip__track" role="region" aria-label="Community photographs, scroll horizontally" tabindex="0" data-photo-strip-track>
+              <div class="home-photo-strip__reel">
+                <div class="home-photo-strip__group">
+                  <img src="./images/gallery-optimized/2SP00446.jpg" alt="Stickers laid out on a table" width="1400" height="875" loading="lazy" />
+                  <img src="./images/gallery-optimized/2SP00496.jpg" alt="People checking in at a welcome table" width="1400" height="875" loading="lazy" />
+                  <img src="./images/gallery-optimized/2SP00530.jpg" alt="Two participants standing by a community banner" width="1400" height="875" loading="lazy" />
+                  <img src="./images/gallery-optimized/2SP00538.jpg" alt="A participant speaking beside a community banner" width="1400" height="875" loading="lazy" />
+                  <img src="./images/gallery-optimized/2SP00610.jpg" alt="A speaker presenting to people in a computer lab" width="1400" height="875" loading="lazy" />
+                  <img src="./images/gallery-optimized/2SP01624.jpg" alt="A person standing beside an OpenBuild Week banner" width="1400" height="933" loading="lazy" />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section id="community-videos" class="section community-videos" aria-labelledby="community-videos-title" data-community-videos-section>
-          <div class="container container--wide community-videos__inner">
-            <header class="section-header community-videos__header" data-animate>
-              <p class="section-header__eyebrow">BUILT TOGETHER</p>
-              <h2 id="community-videos-title" class="section-header__title">See the community in action.</h2>
-              <p class="section-header__text">Workshops, hackathons, build sessions, conversations, and moments from the HackUnion community.</p>
+        <section id="projects" class="home-projects theme-mist home-section" aria-labelledby="projects-title" data-projects-section>
+          <div class="editorial-wrap">
+            <header class="home-projects__header" data-animate="fade-up">
+              <p class="home-label">05 / Built by the community</p>
+              <h2 id="projects-title">Things we&apos;ve built.</h2>
             </header>
-
-            <div class="community-videos__grid" data-community-videos-grid aria-label="Featured HackUnion community videos"></div>
-
-            <div class="community-videos__actions" data-animate>
-              <a class="community-videos__explore" href="https://www.youtube.com/@HackUnion_in" target="_blank" rel="noreferrer noopener" aria-label="Explore HackUnion on YouTube">
-                Explore YouTube <span aria-hidden="true">→</span>
-              </a>
+            <nav class="home-projects__filters" aria-label="Project categories" data-project-filters hidden></nav>
+            <div class="home-projects__grid" data-project-grid aria-label="HackUnion community project showcase"></div>
+            <div class="home-projects__empty" data-project-empty>
+              <p>Project stories are being written up.</p>
+              <a href="./socials/" data-modal-open="#community-links-modal" aria-controls="community-links-modal">Join the Community <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </section>
 
-        <section id="partners" class="section partners" aria-labelledby="partners-title" aria-describedby="partners-intro" data-partners-section>
-          <div class="container container--wide partners__inner">
-            <div class="section-header partners__header" data-animate>
-              <p class="section-header__eyebrow">Ecosystem</p>
-              <h2 id="partners-title" class="section-header__title">Built with people who move the ecosystem forward.</h2>
-              <p id="partners-intro" class="section-header__text">HackUnion grows through collaborations with technology companies, universities, communities, and ecosystem partners who help builders learn, build, and connect.</p>
+        <section id="community" class="home-numbers theme-cyan home-section" aria-labelledby="community-title" data-home-community-stats>
+          <div class="editorial-wrap">
+            <p class="home-label">06 / Community in numbers</p>
+            <h2 id="community-title">Small rooms, real momentum.</h2>
+            <!-- Fallback content mirrors community-stats.js when scripts cannot run. -->
+            <div class="home-numbers__grid" data-community-stats aria-label="HackUnion community numbers">
+              <ul class="home-numbers__list">
+                <li class="home-numbers__item"><strong>1500+</strong><span>Builders Reached</span></li>
+                <li class="home-numbers__item"><strong>60+</strong><span>Sessions</span></li>
+                <li class="home-numbers__item"><strong>15+</strong><span>Projects Built</span></li>
+                <li class="home-numbers__item"><strong>15+</strong><span>Partnerships</span></li>
+                <li class="home-numbers__item"><strong>10+</strong><span>Events</span></li>
+              </ul>
             </div>
+          </div>
+        </section>
 
-            <div class="partners__categories" data-partner-categories aria-label="Partner categories"></div>
+        <section id="partners" class="home-partners theme-ivory home-section" aria-labelledby="partners-title" data-partners-section>
+          <div class="editorial-wrap">
+            <p class="home-label">07 / Our ecosystem</p>
+            <h2 id="partners-title">Built with people who move the ecosystem forward.</h2>
+            <!-- Fallback content mirrors partners-ecosystem-data.js when scripts cannot run. -->
+            <div class="home-partners__groups" data-partner-logo-grid>
+              <section class="home-partners__row"><h3>Technology</h3><ul class="home-partners__logos">
+                <li><span><img src="./images/logos/com-elevenlabs.svg" alt="ElevenLabs logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/com-gemini.svg" alt="Gemini logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/com-github.svg" alt="GitHub logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/com-greathire.svg" alt="GreatHire logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/com-ilf.svg" alt="Interledger Foundation logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/com-mlh.svg" alt="MLH logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/com-nexigence.svg" alt="Nexigence logo" width="112" height="56" loading="lazy" /></span></li>
+              </ul></section>
+              <section class="home-partners__row"><h3>Academic</h3><ul class="home-partners__logos">
+                <li><span><img src="./images/logos/e-liet.svg" alt="Lords Institute of Engineering and Technology logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/e-lsa.svg" alt="Lords Skill Academy logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/e-malla-reddy.svg" alt="Malla Reddy Vishwavidyapeeth - Technical Campus logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/e-vjit.svg" alt="Vidya Jyothi Institute of Technology logo" width="112" height="56" loading="lazy" /></span></li>
+              </ul></section>
+              <section class="home-partners__row"><h3>Community</h3><ul class="home-partners__logos">
+                <li><span><img src="./images/logos/c-codequesters.svg" alt="CodeQuesters logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/c-cwh.svg" alt="Code With Harry logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/c-devqueens.svg" alt="DevQueens logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/c-edam.svg" alt="EDAM logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/c-gdg-liet.svg" alt="GDG LIET logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/c-gdg-mlrit.svg" alt="GDG MLRIT logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/c-hackerabad.svg" alt="Hackerabad logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/c-ics.svg" alt="ICS logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/c-redbull.svg" alt="Red Bull logo" width="112" height="56" loading="lazy" /></span></li>
+                <li><span><img src="./images/logos/c-sreenidhi-photo.svg" alt="Sreenidhi Photo logo" width="112" height="56" loading="lazy" /></span></li>
+              </ul></section>
+            </div>
+          </div>
+        </section>
 
-            <div class="partners__groups" data-partner-logo-grid></div>
+        <section id="stories" class="home-stories theme-ink home-section" aria-labelledby="story-title">
+          <div class="editorial-wrap home-stories__layout">
+            <figure class="home-stories__portrait">
+              <div class="home-stories__image-frame"><img src="./images/people-optimized/Abdul-Vasay.png" alt="Abdul Vasay, founder of HackUnion" width="900" height="900" loading="lazy" /></div>
+              <figcaption>Abdul Vasay / Founder</figcaption>
+            </figure>
+            <div class="home-stories__copy" data-animate="fade-up">
+              <p class="home-label">08 / Community stories</p>
+              <h2 id="story-title">Every community starts with a why.</h2>
+              <blockquote>
+                <p>“A community is different because the people in it are, at least in theory, both the audience and the source.”</p>
+              </blockquote>
+              <a href="./blogs/why-i-started-hackunion/">Read the founder’s story <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <!-- TODO: Add a verified builder story. -->
+          <!-- TODO: Add a verified contributor story. -->
+          <!-- TODO: Add a verified organiser story. -->
+        </section>
+
+        <section class="home-videos theme-ink home-section" aria-labelledby="home-videos-title" data-community-videos-section data-home-videos hidden>
+          <div class="editorial-wrap">
+            <p class="home-label">Community on film</p>
+            <h2 id="home-videos-title">Stories in motion.</h2>
+            <div class="home-videos__grid" data-community-videos-grid></div>
+          </div>
+        </section>
+
+        <section id="final-cta" class="home-join theme-orange home-section" aria-labelledby="join-title">
+          <div class="editorial-wrap">
+            <p class="home-label">09 / Come build with us</p>
+            <h2 id="join-title" data-animate="fade-up">Let’s make something together.</h2>
+            <div class="home-join__bottom">
+              <p class="home-copy">Meet your people, share what you’re working on, or simply come say hello. There’s a place for you here.</p>
+              <div class="home-join__actions">
+                <a class="home-join__primary" href="./socials/" data-modal-open="#community-links-modal" aria-controls="community-links-modal">Join the Community <span aria-hidden="true">↗</span></a>
+                <a class="home-join__secondary" href="./socials/">Explore Our Channels <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -314,32 +366,11 @@
         </div>
       </div>
 
-      <div class="modal modal--video" id="community-video-modal" data-modal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="community-video-modal-title">
-        <div class="modal__overlay" data-modal-overlay></div>
-        <div class="modal__dialog community-video-modal__dialog">
-          <div class="modal__header">
-            <h2 id="community-video-modal-title" data-community-video-modal-title>Community Video</h2>
-            <button class="button button--ghost modal__close" type="button" data-modal-close aria-label="Close community video">
-              <span data-lucide="x"></span>
-            </button>
-          </div>
-          <div class="modal__body community-video-modal__body">
-            <div class="community-video-modal__frame" data-community-video-modal-frame aria-live="polite"></div>
-          </div>
-        </div>
-      </div>
-
-      <footer class="site-footer" data-site-footer>
+      <footer class="site-footer home-footer theme-ink" data-site-footer>
         <div class="container site-footer__inner">
+          <a class="home-footer__wordmark" href="./" aria-label="HackUnion home">HackUnion<span aria-hidden="true">.</span></a>
           <div class="site-footer__top">
             <div class="site-footer__brand-column">
-              <a class="brand site-footer__brand-link" href="./" aria-label="HackUnion home">
-                <img class="brand__logo" src="./Images/HackUnion-Logo.png" alt="HackUnion logo" width="88" height="88" />
-                <span class="brand__lockup">
-                  <span class="brand__text">HackUnion</span>
-                  <span class="brand__meta">Builder-first technology community</span>
-                </span>
-              </a>
               <p class="site-footer__description">HackUnion brings developers, designers, founders, AI engineers, and creators together to build real projects, learn in public, and keep momentum alive.</p>
               <div class="site-footer__socials" aria-label="HackUnion social links">
                 <a class="site-footer__social-link" href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer" aria-label="HackUnion on GitHub">
@@ -348,8 +379,8 @@
                 <a class="site-footer__social-link" href="https://www.linkedin.com/company/hackunion-in/" target="_blank" rel="noreferrer" aria-label="HackUnion on LinkedIn">
                   <span data-lucide="linkedin"></span>
                 </a>
-                <a class="site-footer__social-link" href="https://x.com" target="_blank" rel="noreferrer" aria-label="HackUnion on X">
-                  <span data-lucide="twitter"></span>
+                <a class="site-footer__social-link" href="https://www.instagram.com/hackunion.in" target="_blank" rel="noreferrer" aria-label="HackUnion on Instagram">
+                  <span data-lucide="instagram"></span>
                 </a>
                 <a class="site-footer__social-link" href="mailto:hackunion17@gmail.com" aria-label="Email HackUnion">
                   <span data-lucide="mail"></span>
@@ -363,8 +394,12 @@
                 <nav class="site-footer__nav" aria-label="Footer navigation">
                   <ul class="site-footer__list" data-footer-links>
                     <li><a href="./">Home</a></li>
-                    <li><a href="#manifesto">About</a></li>
+                    <li><a href="./blogs/">Blogs</a></li>
+                    <li><a href="./about/">About</a></li>
+                    <li><a href="./coc/">Code of Conduct</a></li>
                     <li><a href="./certificates/">Certificates</a></li>
+                    <li><a href="./brand-kit/">Brand Kit</a></li>
+                    <li><a href="./organizers/">Organizers</a></li>
                     <li><a href="./socials/">Socials</a></li>
                     <li><a href="#community">Community</a></li>
                     <li><a href="#final-cta">Contact</a></li>
@@ -386,7 +421,7 @@
               <section class="site-footer__column" aria-labelledby="footer-resources-title">
                 <h2 id="footer-resources-title" class="site-footer__title">Resources</h2>
                 <ul class="site-footer__list">
-                  <li><a href="#community">Builder Stories</a></li>
+                  <li><a href="#stories">Builder Stories</a></li>
                   <li><a href="#partners">Partner Ecosystem</a></li>
                   <li><a href="./certificates/">Certificates</a></li>
                   <li><a href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer">GitHub Repository</a></li>
@@ -418,19 +453,12 @@
                   <input id="footer-email" name="email" class="site-footer__newsletter-input" type="email" inputmode="email" autocomplete="email" placeholder="you@domain.com" required />
                   <button class="button button--primary" type="submit">Subscribe</button>
                 </div>
-                <p class="site-footer__newsletter-note">Privacy-first. No spam, only high-signal HackUnion updates.</p>
+                <p class="site-footer__newsletter-note">Newsletter signup is not connected yet. Email us for updates.</p>
                 <p class="site-footer__newsletter-status" data-footer-newsletter-status aria-live="polite"></p>
               </div>
             </form>
 
             <div class="site-footer__utilities">
-              <button class="theme-toggle button button--ghost site-footer__theme-toggle" type="button" aria-label="Activate dark theme" aria-pressed="false" data-theme-toggle>
-                <span class="theme-toggle__glyph" aria-hidden="true">
-                  <span class="theme-toggle__sun"></span>
-                  <span class="theme-toggle__moon"></span>
-                </span>
-                <span class="theme-toggle__text" data-theme-toggle-text>Dark mode</span>
-              </button>
               <a class="button button--secondary site-footer__repo-link" href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer">
                 <span data-lucide="github" aria-hidden="true"></span>
                 <span>View Repository</span>
@@ -448,7 +476,7 @@
               <ul class="site-footer__legal-list">
                 <li><a href="#final-cta">Privacy</a></li>
                 <li><a href="#final-cta">Terms</a></li>
-                <li><a href="#community">Code of Conduct</a></li>
+                <li><a href="./coc/">Code of Conduct</a></li>
               </ul>
             </nav>
             <p class="site-footer__signature">Built with love by HackUnion.</p>
@@ -461,10 +489,6 @@
         var MOBILE_BREAKPOINT = '(max-width: 1023px)';
 
         var initNavigationFallback = function () {
-          if (document.documentElement.classList.contains('has-js')) {
-            return;
-          }
-
           var header = document.querySelector('[data-site-header]');
           var navToggle = document.querySelector('[data-nav-toggle]');
           var siteNav = document.querySelector('[data-site-nav]');
@@ -475,7 +499,7 @@
           }
 
           var shouldUseFallback = function () {
-            return !document.documentElement.classList.contains('has-js');
+            return !navToggle.hasAttribute('data-nav-initialized');
           };
 
           var setNavigationState = function (isOpen) {
@@ -544,63 +568,6 @@
 
         // Wait briefly so the module bootstrap can claim control when available.
         window.setTimeout(initNavigationFallback, 250);
-      })();
-    </script>
-    <script>
-      (function () {
-        var STORAGE_KEY = 'hackunion-theme';
-        var root = document.documentElement;
-
-        var readTheme = function () {
-          try {
-            var raw = window.localStorage.getItem(STORAGE_KEY);
-            if (!raw) return 'light';
-            var parsed = JSON.parse(raw);
-            return parsed === 'dark' ? 'dark' : 'light';
-          } catch (_error) {
-            return 'light';
-          }
-        };
-
-        var writeTheme = function (theme) {
-          try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(theme));
-          } catch (_error) {
-            // Ignore localStorage errors and keep UI functional.
-          }
-        };
-
-        var getThemeLabel = function (theme) {
-          return theme === 'dark'
-            ? { text: 'Light mode', label: 'Activate light theme', pressed: 'true' }
-            : { text: 'Dark mode', label: 'Activate dark theme', pressed: 'false' };
-        };
-
-        var syncThemeControls = function (theme) {
-          var labels = getThemeLabel(theme);
-          document.querySelectorAll('[data-theme-toggle]').forEach(function (toggle) {
-            toggle.setAttribute('aria-label', labels.label);
-            toggle.setAttribute('aria-pressed', labels.pressed);
-            var textNode = toggle.querySelector('[data-theme-toggle-text]');
-            if (textNode) textNode.textContent = labels.text;
-          });
-        };
-
-        var setTheme = function (theme) {
-          root.dataset.theme = theme;
-          writeTheme(theme);
-          syncThemeControls(theme);
-        };
-
-        setTheme(readTheme());
-
-        document.querySelectorAll('[data-theme-toggle]').forEach(function (toggle) {
-          toggle.addEventListener('click', function () {
-            if (root.classList.contains('has-js')) return;
-            var current = root.dataset.theme === 'dark' ? 'dark' : 'light';
-            setTheme(current === 'dark' ? 'light' : 'dark');
-          });
-        });
       })();
     </script>
     <script type="module" src="./src/scripts/main.js"></script>

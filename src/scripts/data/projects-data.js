@@ -15,8 +15,8 @@ export const projectsData = [
     title: 'ShipLog Studio',
     slug: 'shiplog-studio',
     description: 'A public build tracker where teams post weekly progress, blockers, and demos to keep momentum visible.',
-    image: './Images/gallery/2SP00516.jpg',
-    imageAlt: 'ShipLog Studio dashboard showing weekly build updates.',
+    image: './images/gallery-optimized/2SP00516.jpg',
+    imageAlt: 'HackUnion community event.',
     category: 'WEB APP',
     filter: 'web',
     featured: true,
@@ -28,8 +28,8 @@ export const projectsData = [
     date: '2026-06-12',
     status: 'Shipped',
     screenshots: [
-      { image: '../../Images/gallery/2SP00516.jpg', alt: 'ShipLog Studio sprint board and updates feed.' },
-      { image: '../../Images/gallery/2SP00479.jpg', alt: 'ShipLog Studio team reporting view.' }
+      { image: './images/gallery-optimized/2SP00516.jpg', alt: 'HackUnion community event.' },
+      { image: './images/gallery-optimized/2SP00479.jpg', alt: 'HackUnion community event.' }
     ],
     overview: 'ShipLog Studio helps builders replace private progress with visible execution logs. Teams update milestones in a shared timeline so mentors and contributors can jump in quickly.',
     howItWasBuilt: 'The project uses a React front-end with API-driven updates and nightly workflow checks. A compact Node service handles update ingestion, tagging, and feed ordering.',
@@ -42,8 +42,8 @@ export const projectsData = [
     title: 'MentorMatch AI',
     slug: 'mentor-match-ai',
     description: 'Matches builders to mentors using project intent, stage, and constraints to recommend targeted support sessions.',
-    image: './Images/gallery/2SP00496.jpg',
-    imageAlt: 'MentorMatch AI interface with matching recommendations for builder teams.',
+    image: './images/gallery-optimized/2SP00496.jpg',
+    imageAlt: 'HackUnion community event.',
     category: 'AI',
     filter: 'ai',
     featured: false,
@@ -55,7 +55,7 @@ export const projectsData = [
     date: '2026-05-29',
     status: 'In Production',
     screenshots: [
-      { image: '../../Images/gallery/2SP00496.jpg', alt: 'Mentor recommendation panel with confidence indicators.' }
+      { image: './images/gallery-optimized/2SP00496.jpg', alt: 'HackUnion community event.' }
     ],
     overview: 'MentorMatch AI reduces random mentor allocation by aligning requests with context. It surfaces best-fit mentors based on goals and technical stack.',
     howItWasBuilt: 'The first version used semantic search over mentor expertise profiles and project summaries. FastAPI endpoints expose match scores and rationale snippets.',
@@ -68,8 +68,8 @@ export const projectsData = [
     title: 'OBW CLI',
     slug: 'obw-cli',
     description: 'An open source command-line assistant for OpenBuild Week teams to scaffold docs, checklists, and demo submissions.',
-    image: './Images/gallery/2SP00513.jpg',
-    imageAlt: 'Terminal output of OBW CLI scaffolding a new team workspace.',
+    image: './images/gallery-optimized/2SP00513.jpg',
+    imageAlt: 'HackUnion community event.',
     category: 'OPEN SOURCE',
     filter: 'open-source',
     featured: false,
@@ -81,7 +81,7 @@ export const projectsData = [
     date: '2026-04-18',
     status: 'Open Source',
     screenshots: [
-      { image: '../../Images/gallery/2SP00513.jpg', alt: 'CLI checklist command output during event prep.' }
+      { image: './images/gallery-optimized/2SP00513.jpg', alt: 'HackUnion community event.' }
     ],
     overview: 'OBW CLI provides a standard project starter and checklist automation for build sprints. Teams can spin up structure in minutes and focus on implementation.',
     howItWasBuilt: 'The CLI is built with TypeScript, command modules, and reusable templates. It outputs markdown docs, issue templates, and a demo day checklist.',
@@ -94,8 +94,8 @@ export const projectsData = [
     title: 'BuilderOps Console',
     slug: 'builder-ops-console',
     description: 'A control center for tracking event tasks, mentor allocation, submissions, and progress signals across active cohorts.',
-    image: './Images/gallery/2SP00446.jpg',
-    imageAlt: 'BuilderOps Console with status columns and event operations metrics.',
+    image: './images/gallery-optimized/2SP00446.jpg',
+    imageAlt: 'HackUnion community event.',
     category: 'DEVELOPER TOOL',
     filter: 'developer-tools',
     featured: true,
@@ -107,8 +107,8 @@ export const projectsData = [
     date: '2026-03-07',
     status: 'Active',
     screenshots: [
-      { image: '../../Images/gallery/2SP00446.jpg', alt: 'BuilderOps Console operations board.' },
-      { image: '../../Images/gallery/2SP00479.jpg', alt: 'BuilderOps Console mentor mapping view.' }
+      { image: './images/gallery-optimized/2SP00446.jpg', alt: 'HackUnion community event.' },
+      { image: './images/gallery-optimized/2SP00479.jpg', alt: 'HackUnion community event.' }
     ],
     overview: 'BuilderOps Console helps organizers run high-volume community programs with visibility. It merges participant status, mentor availability, and deadlines.',
     howItWasBuilt: 'A Vue dashboard consumes Firebase collections and scheduled cloud jobs. Operational widgets expose overdue tasks and unmatched participants in real time.',
@@ -121,8 +121,8 @@ export const projectsData = [
     title: 'Campus Check-in Mobile',
     slug: 'campus-checkin-mobile',
     description: 'A mobile check-in app with QR flow, attendance sync, and instant role-based access for volunteers and organizers.',
-    image: './Images/gallery/2SP00479.jpg',
-    imageAlt: 'Campus Check-in mobile interface showing event check-in state.',
+    image: './images/gallery-optimized/2SP00479.jpg',
+    imageAlt: 'HackUnion community event.',
     category: 'MOBILE',
     filter: 'mobile',
     featured: false,
@@ -134,7 +134,7 @@ export const projectsData = [
     date: '2026-02-19',
     status: 'Pilot',
     screenshots: [
-      { image: '../../Images/gallery/2SP00479.jpg', alt: 'Mobile scanner view for attendee check-ins.' }
+      { image: './images/gallery-optimized/2SP00479.jpg', alt: 'HackUnion community event.' }
     ],
     overview: 'Campus Check-in Mobile makes event entry smooth while keeping attendance data accurate. Volunteers can scan, verify, and route participants quickly.',
     howItWasBuilt: 'The team built a Flutter app with offline queue support and cloud sync. Role-based screens limit accidental edits during peak check-in periods.',
@@ -171,8 +171,8 @@ export const projectsData = [
     title: 'Community Resource Map',
     slug: 'community-resource-map',
     description: 'A shared map of mentors, labs, clubs, and tooling resources to help builders find support faster in their local ecosystem.',
-    image: './Images/gallery/2SP00496.jpg',
-    imageAlt: 'Community Resource Map showing nodes for mentors and local labs.',
+    image: './images/gallery-optimized/2SP00496.jpg',
+    imageAlt: 'HackUnion community event.',
     category: 'COMMUNITY',
     filter: 'community',
     featured: false,
@@ -184,7 +184,7 @@ export const projectsData = [
     date: '2025-12-22',
     status: 'Live Beta',
     screenshots: [
-      { image: '../../Images/gallery/2SP00496.jpg', alt: 'Map filters for resources and partner spaces.' }
+      { image: './images/gallery-optimized/2SP00496.jpg', alt: 'HackUnion community event.' }
     ],
     overview: 'Community Resource Map helps members discover nearby mentors, partner spaces, and relevant sessions. It reduces friction when starting new builds.',
     howItWasBuilt: 'Teams used geospatial records in Supabase with Mapbox layers and public submission moderation. Simple filters help users narrow by skill and availability.',
@@ -197,8 +197,8 @@ export const projectsData = [
     title: 'Issue to PR Assistant',
     slug: 'issue-to-pr-assistant',
     description: 'An AI-assisted workflow that translates issue context into structured implementation checklists and pull-request templates.',
-    image: './Images/gallery/2SP00513.jpg',
-    imageAlt: 'Issue to PR Assistant interface generating implementation checklist.',
+    image: './images/gallery-optimized/2SP00513.jpg',
+    imageAlt: 'HackUnion community event.',
     category: 'AI',
     filter: 'ai',
     featured: false,
@@ -210,12 +210,16 @@ export const projectsData = [
     date: '2026-07-08',
     status: 'Internal Pilot',
     screenshots: [
-      { image: '../../Images/gallery/2SP00513.jpg', alt: 'Generated PR scaffold and acceptance checklist.' }
+      { image: './images/gallery-optimized/2SP00513.jpg', alt: 'HackUnion community event.' }
     ],
     overview: 'Issue to PR Assistant shortens handoff time by turning ambiguous tickets into concrete steps and quality checks.',
     howItWasBuilt: 'A Python worker listens to issue events, generates action plans, and posts structured templates back to repositories.',
     challenges: 'Generic outputs were initially too broad for real projects. Prompt and repository context tuning made suggestions more actionable.',
     outcome: 'Contributors started PRs with clearer structure, reducing review cycles and improving delivery speed.',
     relatedProjectIds: ['hu-project-mentor-match-ai', 'hu-project-obw-cli']
-  }
-];
+  },
+  // TODO: Verify these projects and provide their details before publishing them.
+  { id: 'studyflow', slug: 'studyflow', title: 'StudyFlow', stub: true },
+  { id: 'peerpair', slug: 'peerpair', title: 'PeerPair', stub: true },
+  { id: 'campuspulse', slug: 'campuspulse', title: 'CampusPulse', stub: true }
+].map((project) => ({ verified: false, ...project }));

@@ -1,7 +1,6 @@
 import { createObserver } from './intersection-observer.js';
 import { prefersReducedMotion } from '../utils/media-query.js';
 import { partnerCategories, partnerLogos } from '../data/partners-ecosystem-data.js';
-import { getSiteRootPath, toSiteHref } from '../utils/site-path.js';
 
 const ALL_LOGOS_FILTER = 'all';
 
@@ -32,9 +31,8 @@ const renderCategory = (category, index, isActive = false) => `
   </button>
 `;
 
-const renderPartnerCard = (logo, rootPath) => {
+const renderPartnerCard = (logo) => {
   const logoUrl = typeof logo.url === 'string' ? logo.url.trim() : '';
-  const logoPath = toSiteHref(logo.logoPath, { rootPath });
   const cardTag = logoUrl ? 'a' : 'article';
   const cardAttributes = logoUrl
     ? `class="partners__logo-card partners__logo-card-link" href="${logoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${logo.name}"`
@@ -44,7 +42,7 @@ const renderPartnerCard = (logo, rootPath) => {
     <li class="partners__logo-item">
       <${cardTag} ${cardAttributes}>
         <div class="partners__logo-visual" aria-hidden="true">
-          <img class="partners__logo-mark" src="${logoPath}" alt="${logo.alt || `${logo.name} logo`}" loading="lazy" decoding="async" />
+          <img class="partners__logo-mark" src="${logo.logoPath}" alt="${logo.alt || `${logo.name} logo`}" loading="lazy" decoding="async" />
         </div>
         <strong class="partners__logo-name">${logo.name}</strong>
       </${cardTag}>
@@ -52,7 +50,7 @@ const renderPartnerCard = (logo, rootPath) => {
   `;
 };
 
-const renderCategoryGroup = (category, logos, index, rootPath) => {
+const renderCategoryGroup = (category, logos, index) => {
   const railId = `partners-rail-${category.toLowerCase().replace(/\s+/g, '-')}`;
 
   return `
@@ -69,7 +67,7 @@ const renderCategoryGroup = (category, logos, index, rootPath) => {
         </button>
         <div class="partners__rail-viewport" data-partner-rail-viewport tabindex="0" aria-label="${category} partner rail">
           <ul id="${railId}" class="partners__rail-track" aria-label="${category}">
-            ${logos.map((logo) => renderPartnerCard(logo, rootPath)).join('')}
+            ${logos.map((logo) => renderPartnerCard(logo)).join('')}
           </ul>
         </div>
         <button
@@ -106,9 +104,58 @@ const getGroupedLogos = (logos) => {
   return groupedLogos;
 };
 
+const renderHomePartners = (target, logos) => {
+  const otherLogos = logos.filter((logo) => !partnerCategories.includes(logo.category));
+  const groups = partnerCategories.map((category) => ({
+    label: category.replace(/ Partners$/, ''),
+    logos: logos.filter((logo) => logo.category === category)
+  }));
+  if (otherLogos.length) groups.push({ label: 'Other partners', logos: otherLogos });
+
+  const fragment = document.createDocumentFragment();
+  groups.forEach((group) => {
+    const row = document.createElement('section');
+    row.className = 'home-partners__row';
+    const heading = document.createElement('h3');
+    heading.textContent = group.label;
+    const list = document.createElement('ul');
+    list.className = 'home-partners__logos';
+
+    group.logos.forEach((logo) => {
+      const item = document.createElement('li');
+      const logoUrl = typeof logo.url === 'string' ? logo.url.trim() : '';
+      const holder = document.createElement(logoUrl ? 'a' : 'span');
+      if (logoUrl) {
+        holder.href = logoUrl;
+        holder.target = '_blank';
+        holder.rel = 'noopener noreferrer';
+      }
+      const image = document.createElement('img');
+      image.src = logo.logoPath;
+      image.alt = logo.alt || `${logo.name} logo`;
+      image.width = 112;
+      image.height = 56;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      holder.append(image);
+      item.append(holder);
+      if (group.label === 'Other partners') {
+        const name = document.createElement('span');
+        name.className = 'home-partners__other-name';
+        name.textContent = logo.name;
+        item.append(name);
+      }
+      list.append(item);
+    });
+
+    row.append(heading, list);
+    fragment.append(row);
+  });
+  target.replaceChildren(fragment);
+};
+
 export const initPartnersEcosystem = () => {
   const section = document.querySelector('[data-partners-section]');
-  const rootPath = getSiteRootPath();
 
   if (!section) {
     return;
@@ -118,6 +165,11 @@ export const initPartnersEcosystem = () => {
   const logoGridTarget = section.querySelector('[data-partner-logo-grid]');
   const orderedPartnerLogos = sortPartnerLogos(partnerLogos);
   const groupedLogos = getGroupedLogos(orderedPartnerLogos);
+
+  if (section.classList.contains('home-partners')) {
+    if (logoGridTarget) renderHomePartners(logoGridTarget, orderedPartnerLogos);
+    return;
+  }
 
   if (categoryTarget) {
     const categoryFilters = [ALL_LOGOS_FILTER, ...partnerCategories];
@@ -133,7 +185,7 @@ export const initPartnersEcosystem = () => {
 
   if (logoGridTarget) {
     logoGridTarget.innerHTML = partnerCategories
-      .map((category, index) => renderCategoryGroup(category, groupedLogos.get(category) || [], index, rootPath))
+      .map((category, index) => renderCategoryGroup(category, groupedLogos.get(category) || [], index))
       .join('');
   }
 

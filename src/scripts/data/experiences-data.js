@@ -1,3 +1,4 @@
+// TODO: Confirm event attribution for these community photos before adding event-specific captions.
 export const experiencesData = [
   {
     slug: 'builders-day',
@@ -8,8 +9,8 @@ export const experiencesData = [
     href: './openbuildweek/',
     tone: 'cyan',
     visualLabel: 'FLAGSHIP',
-    image: './images/gallery-optimized/2SP00446.jpg',
-    imageAlt: 'HackUnion builders collaborating during a large hackathon sprint.',
+    image: './images/gallery-optimized/2SP00716.jpg',
+    imageAlt: 'Participants gathered in a computer lab.',
     showOnHomepage: true,
     isFlagship: true
   },
@@ -22,8 +23,8 @@ export const experiencesData = [
     href: './openbuildweek/',
     tone: 'amber',
     visualLabel: 'Focused Build Day',
-    image: './images/gallery-optimized/2SP00479.jpg',
-    imageAlt: 'Builders collaborating in a focused hack day session.',
+    image: './images/gallery-optimized/2SP01669.jpg',
+    imageAlt: 'A group standing together in a computer lab.',
     showOnHomepage: true
   },
   {
@@ -36,7 +37,7 @@ export const experiencesData = [
     tone: 'violet',
     visualLabel: 'Open Build Initiative',
     image: './images/gallery-optimized/2SP00513.jpg',
-    imageAlt: 'OpenBuild Week participants sharing project updates.',
+    imageAlt: 'Participants posing together beside an OpenBuild Week display.',
     showOnHomepage: true
   },
   {
@@ -48,8 +49,8 @@ export const experiencesData = [
     href: './openbuildweek/',
     tone: 'green',
     visualLabel: 'Community Rhythm',
-    image: './images/gallery-optimized/2SP00496.jpg',
-    imageAlt: 'HackUnion community meetup session with builders in discussion.',
+    image: './images/gallery-optimized/2SP00516.jpg',
+    imageAlt: 'A wristband being fitted at a welcome table.',
     showOnHomepage: true
   },
   {
@@ -61,8 +62,26 @@ export const experiencesData = [
     href: './openbuildweek/',
     tone: 'cyan',
     visualLabel: 'Hands-on Learning',
-    image: './images/gallery-optimized/2SP00516.jpg',
-    imageAlt: 'Workshop participants learning and building with mentors.',
-    showOnHomepage: false
+    image: './images/gallery-optimized/2SP00731.jpg',
+    imageAlt: 'A speaker presenting beside a screen.',
+    showOnHomepage: true
+  },
+  {
+    slug: 'hackathons',
+    category: 'BUILD TOGETHER',
+    title: 'Hackathons',
+    description: 'Builders come together to explore ideas and make projects as a team.',
+    image: './images/gallery-optimized/2SP00716.jpg',
+    imageAlt: 'Participants gathered in a computer lab.',
+    showOnHomepage: true
+  },
+  {
+    slug: 'open-source-collaborations',
+    category: 'OPEN SOURCE',
+    title: 'Open-source collaborations',
+    description: 'Builders share work and contribute openly with the community.',
+    image: './images/gallery-optimized/SPC02777.jpg',
+    imageAlt: 'A speaker presenting in front of an OpenBuild Week screen.',
+    showOnHomepage: true
   }
 ];

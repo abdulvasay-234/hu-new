@@ -10,39 +10,63 @@ const escapeHtml = (value) => String(value ?? '')
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&#39;');
 
-const toneClassMap = {
-  cyan: 'experience-card--cyan',
-  amber: 'experience-card--amber',
-  violet: 'experience-card--violet',
-  green: 'experience-card--green'
-};
-
-const renderExperienceCard = (experience, index, rootPath) => `
-  <article class="card experience-card ${toneClassMap[experience.tone] ?? ''} ${experience.isFlagship ? 'experience-card--flagship' : ''}" style="--experience-delay: ${index * 80}ms" aria-labelledby="${escapeHtml(experience.slug)}-title">
-    <div class="experience-card__media">
-      <img class="experience-card__media-image" data-src="${escapeHtml(toSiteHref(experience.image, { rootPath }))}" src="${escapeHtml(toSiteHref(experience.image, { rootPath }))}" alt="${escapeHtml(experience.imageAlt || `${experience.title} visual`)}" loading="lazy" decoding="async" />
-      <div class="experience-card__media-fill"></div>
-      <div class="experience-card__media-copy">
-        <span class="experience-card__media-label">${escapeHtml(experience.visualLabel)}</span>
-        <span class="experience-card__media-title">${escapeHtml(experience.title)}</span>
-      </div>
-    </div>
-
-    <div class="experience-card__body">
-      <div class="experience-card__badges">
-        <span class="badge">${escapeHtml(experience.category)}</span>
-        ${experience.isFlagship ? '<span class="experience-status is-open">FLAGSHIP</span>' : ''}
-      </div>
+const renderExperienceRow = (experience, index, rootPath) => `
+  <article class="home-experience${experience.isFlagship ? ' home-experience--flagship' : ''}" aria-labelledby="${escapeHtml(experience.slug)}-title">
+    <div class="home-experience__copy">
+      <p class="home-experience__number"><span>${String(index + 1).padStart(2, '0')}</span> ${escapeHtml(experience.category)}</p>
       <h3 id="${escapeHtml(experience.slug)}-title">${escapeHtml(experience.title)}</h3>
-      <p class="experience-card__description">${escapeHtml(experience.description)}</p>
-
-      <a class="button button--secondary experience-card__cta" href="${escapeHtml(toSiteHref(experience.href, { rootPath }))}" aria-label="${escapeHtml(experience.ctaLabel)} for ${escapeHtml(experience.title)}">
-        <span>${escapeHtml(experience.ctaLabel)}</span>
-        <span class="experience-card__cta-icon" aria-hidden="true" data-lucide="arrow-right"></span>
-      </a>
+      <p class="home-copy">${escapeHtml(experience.description)}</p>
+      ${experience.href ? `<a href="${escapeHtml(toSiteHref(experience.href, { rootPath }))}">${escapeHtml(experience.ctaLabel)} <span aria-hidden="true">↗</span></a>` : ''}
     </div>
+    <figure class="home-experience__photo">
+      <div class="home-experience__image-frame"><img src="${escapeHtml(toSiteHref(experience.image, { rootPath }))}" alt="${escapeHtml(experience.imageAlt)}" width="1400" height="875" loading="lazy" decoding="async" /></div>
+      <figcaption>A community moment.</figcaption>
+    </figure>
   </article>
 `;
+
+const initPhotoStrip = (section) => {
+  const strip = section.querySelector('.home-photo-strip');
+  if (!strip) return;
+
+  const track = strip.querySelector('[data-photo-strip-track]');
+  const reel = strip.querySelector('.home-photo-strip__reel');
+  const group = strip.querySelector('.home-photo-strip__group');
+  const button = strip.querySelector('[data-photo-strip-pause]');
+  const duplicate = group.cloneNode(true);
+  duplicate.setAttribute('aria-hidden', 'true');
+  duplicate.querySelectorAll('img').forEach((image) => { image.alt = ''; });
+  reel.append(duplicate);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
+  const update = () => {
+    strip.classList.toggle('is-animated', !reducedMotion.matches);
+    strip.classList.toggle('is-paused', paused);
+    button.hidden = reducedMotion.matches;
+    button.setAttribute('aria-pressed', String(paused));
+    button.textContent = paused ? 'Resume auto-scroll' : 'Pause auto-scroll';
+  };
+  const pause = () => {
+    if (paused || reducedMotion.matches) return;
+    paused = true;
+    update();
+  };
+  button.addEventListener('click', () => {
+    paused = !paused;
+    if (!paused) track.scrollLeft = 0;
+    update();
+  });
+  track.addEventListener('pointerdown', pause);
+  track.addEventListener('wheel', (event) => {
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) pause();
+  }, { passive: true });
+  track.addEventListener('keydown', (event) => {
+    if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) pause();
+  });
+  reducedMotion.addEventListener('change', update);
+  update();
+};
 
 export const initExperiences = () => {
   const section = document.querySelector('[data-experiences-section]');
@@ -57,9 +81,11 @@ export const initExperiences = () => {
 
   if (gridTarget) {
     gridTarget.innerHTML = visibleExperiences
-      .map((experience, index) => renderExperienceCard(experience, index, rootPath))
+      .map((experience, index) => renderExperienceRow(experience, index, rootPath))
       .join('');
   }
+
+  initPhotoStrip(section);
 
   const revealSection = () => {
     section.classList.add('is-visible');

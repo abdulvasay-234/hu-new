@@ -37,13 +37,17 @@ const renderVideoCard = (video, index, modalSelector) => {
   const thumbnail = getThumbnailUrl(video);
   const videoUrl = getVideoUrl(video);
   const hasVideoId = Boolean(video.videoId);
+  const useModal = hasVideoId && Boolean(modalSelector);
   const safeTitle = escapeHtml(video.title);
   const safeDescription = escapeHtml(video.description);
   const safeCategory = escapeHtml(video.category || 'Community');
   const safeThumbnail = escapeHtml(thumbnail);
   const safeUrl = escapeHtml(videoUrl);
+  const fallbackLabel = modalSelector
+    ? `Open ${safeTitle} on HackUnion YouTube channel`
+    : `Watch ${safeTitle} on YouTube`;
 
-  const mediaControl = hasVideoId
+  const mediaControl = useModal
     ? `
       <button
         class="community-video-card__media-button"
@@ -65,14 +69,14 @@ const renderVideoCard = (video, index, modalSelector) => {
         href="${safeUrl}"
         target="_blank"
         rel="noreferrer noopener"
-        aria-label="Open ${safeTitle} on HackUnion YouTube channel"
+        aria-label="${fallbackLabel}"
       >
-        <img src="${safeThumbnail}" alt="${safeTitle} video thumbnail" loading="lazy" decoding="async" />
+        <img src="${safeThumbnail}" alt="${safeTitle} video thumbnail"${modalSelector ? '' : ' width="480" height="360"'} loading="lazy" decoding="async" />
         <span class="community-video-card__play" aria-hidden="true"><span></span></span>
       </a>
     `;
 
-  const watchAction = hasVideoId
+  const watchAction = useModal
     ? `
       <button
         class="community-video-card__watch"
@@ -93,7 +97,7 @@ const renderVideoCard = (video, index, modalSelector) => {
         href="${safeUrl}"
         target="_blank"
         rel="noreferrer noopener"
-        aria-label="Open ${safeTitle} on HackUnion YouTube channel"
+        aria-label="${fallbackLabel}"
       >
         Watch <span aria-hidden="true">→</span>
       </a>
@@ -136,12 +140,20 @@ export const initCommunityVideos = () => {
   const modal = document.querySelector('#community-video-modal');
   const modalTitle = modal?.querySelector('[data-community-video-modal-title]');
   const modalFrameTarget = modal?.querySelector('[data-community-video-modal-frame]');
-  const modalSelector = '#community-video-modal';
+  const isHomepage = section.hasAttribute('data-home-videos');
+  const modalSelector = isHomepage ? null : '#community-video-modal';
+  const featuredVideos = isHomepage
+    ? communityVideos.filter((video) => typeof video.videoId === 'string' && video.videoId.trim()).slice(0, 3)
+    : communityVideos.slice(0, 3);
 
-  const featuredVideos = communityVideos.slice(0, 3);
+  if (isHomepage && !featuredVideos.length) {
+    section.hidden = true;
+    return;
+  }
 
   if (gridTarget) {
     gridTarget.innerHTML = featuredVideos.map((video, index) => renderVideoCard(video, index, modalSelector)).join('');
+    if (isHomepage) section.hidden = false;
   }
 
   if (modal && modalFrameTarget) {
