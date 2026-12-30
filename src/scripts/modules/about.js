@@ -27,7 +27,7 @@ const teamCardMarkup = (person, rootPath) => {
     .join('');
 
   return `
-    <article class="about-team-card card" data-animate>
+    <article class="about-team-card card">
       <img class="about-team-card__image" src="${toSiteHref(person.image, { rootPath })}" alt="${person.imageAlt}" loading="lazy" decoding="async" />
       <p class="about-team-card__role">${person.role}</p>
       <h3>${person.name}</h3>

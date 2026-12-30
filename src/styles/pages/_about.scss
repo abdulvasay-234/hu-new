@@ -1,175 +1,4 @@
 .about-page {
-  .site-main {
-    background: var(--hu-ivory);
-    color: var(--hu-ink);
-  }
-
-  .about-hero {
-    background: var(--hu-ivory);
-  }
-
-  .about-hero::before,
-  .about-hero::after {
-    display: none;
-  }
-
-  .about-hero__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 6rem);
-  }
-
-  .about-hero__copy {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  .about-hero__copy .hero__title {
-    max-width: 13ch;
-    margin: 0;
-  }
-
-  .about-hero__copy .hero__text,
-  .about-why__lead {
-    max-width: 62ch;
-    margin: 0;
-    color: inherit;
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-
-  .about-hero__visual {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, .65fr);
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .about-hero__frame {
-    position: relative;
-    margin: 0;
-    overflow: hidden;
-  }
-
-  .about-hero__frame--primary { aspect-ratio: 4 / 5; }
-  .about-hero__frame--secondary { aspect-ratio: 4 / 5; }
-
-  .about-hero__frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .about-hero__micro-label {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    margin: 0;
-    padding: .5rem .75rem;
-    background: var(--hu-ivory);
-    color: var(--hu-ink);
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-
-  .about-hero__mesh { display: none; }
-
-  .about-why,
-  .about-team {
-    background: var(--hu-ink);
-    color: var(--hu-ivory);
-  }
-
-  .about-ecosystem,
-  .about-invite {
-    background: var(--hu-cyan);
-  }
-
-  .about-community-network {
-    background: var(--hu-mist);
-  }
-
-  .about-why__lead + .about-why__lead {
-    margin-top: 1rem;
-  }
-
-  .section-header {
-    max-width: 70rem;
-    margin-bottom: clamp(2.5rem, 5vw, 5rem);
-  }
-
-  .section-header__text {
-    max-width: 62ch;
-    color: inherit;
-    line-height: 1.6;
-  }
-
-  .about-beginning__timeline {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  :is(.about-beginning__step, .about-care__item, .about-team-card, .about-next__item) {
-    display: grid;
-    align-content: start;
-    gap: .75rem;
-    padding: clamp(1.25rem, 2.5vw, 2rem);
-  }
-
-  :is(.about-beginning__step, .about-care__item, .about-team-card, .about-next__item) :is(h3, p) {
-    margin: 0;
-    color: inherit;
-  }
-
-  :is(.about-beginning__label, .about-care__index, .about-team-card__role) {
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-
-  .about-ecosystem__diagram {
-    display: grid;
-    gap: .75rem;
-    padding: clamp(1.25rem, 3vw, 3rem);
-  }
-
-  .about-ecosystem__row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: .75rem;
-  }
-
-  .about-ecosystem__row--mid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .about-ecosystem__row :is(span, strong),
-  .about-community-network__cloud span {
-    display: grid;
-    place-items: center;
-    min-height: 3.5rem;
-    padding: .75rem;
-    border: 1px solid currentColor;
-    font-weight: 700;
-    text-align: center;
-  }
-
-  .about-ecosystem__row strong {
-    background: var(--hu-ink);
-    color: var(--hu-ivory);
-  }
-
-  .about-care__grid,
   .about-team__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -177,8 +6,24 @@
   }
 
   .about-team-card {
+    display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;
+    align-content: start;
+    gap: .75rem;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .about-team-card :is(h3, p) {
+    margin: 0;
+    color: inherit;
+  }
+
+  .about-team-card__role {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
   }
 
   .about-team-card__image {
@@ -195,54 +40,9 @@
     gap: .75rem;
   }
 
-  .about-community-network__cloud {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .75rem;
-    padding: clamp(1.25rem, 3vw, 3rem);
-  }
-
-  .about-next__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 1rem;
-  }
-
-  .about-invite__card {
-    padding: clamp(2rem, 5vw, 5rem);
-    text-align: center;
-  }
-
-  .about-invite__card .section-header__text {
-    margin-inline: auto;
-  }
-
-  .about-invite__actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: .75rem;
-    margin-top: 2rem;
-  }
-
   @media (max-width: 767px) {
-    .about-hero__inner,
-    .about-beginning__timeline,
-    .about-care__grid,
     .about-team__grid {
       grid-template-columns: 1fr;
-    }
-
-    .about-community-network__cloud {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .about-ecosystem__row--mid {
-      grid-template-columns: 1fr;
-    }
-
-    .about-invite__actions .button {
-      width: 100%;
     }
   }
 }

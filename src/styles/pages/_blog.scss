@@ -4,100 +4,6 @@
     color: var(--hu-ink);
   }
 
-  .blogs-hero {
-    background: var(--hu-ivory);
-  }
-
-  .blogs-hero::before,
-  .blogs-hero::after,
-  .blogs-hero .hero__backdrop {
-    display: none;
-  }
-
-  .blogs-hero__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 6rem);
-  }
-
-  .blogs-hero__intro {
-    min-width: 0;
-  }
-
-  .blogs-hero .hero__title {
-    max-width: 14ch;
-  }
-
-  .blogs-hero .hero__text {
-    max-width: 55ch;
-    color: inherit;
-  }
-
-  .blogs-hero__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .75rem;
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-  }
-
-  .blogs-hero__network {
-    position: relative;
-    display: grid;
-    gap: 1rem;
-    padding: clamp(1.5rem, 3vw, 3rem);
-    overflow: hidden;
-    background: var(--hu-cyan);
-  }
-
-  .blogs-hero__network :is(p, ul) {
-    margin: 0;
-  }
-
-  .blogs-hero__network :is(.blogs-hero__network-kicker, .blogs-hero__network-metric, .blogs-hero__network-flow) {
-    font-size: .7rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-  }
-
-  .blogs-hero__network-svg {
-    width: 100%;
-    max-height: 15rem;
-    overflow: visible;
-  }
-
-  .blogs-hero__network-lines path,
-  .blogs-hero__network-rings circle {
-    fill: none;
-    stroke: var(--hu-ink);
-    stroke-width: 1;
-  }
-
-  .blogs-hero__network-nodes circle {
-    fill: var(--hu-ink);
-  }
-
-  .blogs-hero__network-title {
-    font-weight: 800;
-  }
-
-  .blogs-hero__network-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-    padding: 0;
-    list-style: none;
-  }
-
-  .blogs-hero__network-tag {
-    padding: .35rem .5rem;
-    border: 1px solid var(--hu-ink);
-    font-size: .65rem;
-    font-weight: 700;
-  }
-
   .blogs-featured {
     background: var(--hu-mist);
   }
@@ -504,7 +410,6 @@
   }
 
   @media (max-width: 767px) {
-    .blogs-hero__inner,
     .blog-featured-card,
     .blogs-grid,
     .blog-related__grid,

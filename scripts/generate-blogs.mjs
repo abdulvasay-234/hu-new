@@ -268,67 +268,32 @@ const renderIndexHtml = () => {
       ${buildHeader('../', { blogsCurrent: true })}
 
       <main id="main-content" class="site-main blogs-main">
-        <section class="hero section blogs-hero" aria-labelledby="blogs-hero-title">
-          <div class="hero__backdrop" aria-hidden="true"></div>
-          <div class="container container--wide blogs-hero__inner">
-            <div class="blogs-hero__intro stack stack--lg" data-animate="fade-up">
-              <p class="eyebrow hero__eyebrow">BLOG</p>
-              <h1 id="blogs-hero-title" class="hero__title">Stories, ideas &amp; insights from HackUnion.</h1>
-              <p class="hero__text">Stories from builders, lessons from the community, practical guides, and ideas shaping technology.</p>
-              <p class="blogs-hero__meta" aria-label="Blog publication metadata">
-                <span>12+ STORIES</span>
-                <span aria-hidden="true">&middot;</span>
-                <span>6 CATEGORIES</span>
-                <span aria-hidden="true">&middot;</span>
-                <span>BUILDER-FIRST</span>
-              </p>
-            </div>
-
-            <aside class="blogs-hero__network card" aria-label="HackUnion stories network visual" data-animate="fade-left">
-              <p class="blogs-hero__network-kicker">SYSTEM / OPEN KNOWLEDGE</p>
-              <p class="blogs-hero__network-metric blogs-hero__network-metric--stories">STORIES / 12+</p>
-              <p class="blogs-hero__network-metric blogs-hero__network-metric--categories">CATEGORIES / 06</p>
-
-              <svg class="blogs-hero__network-svg" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
-                <g class="blogs-hero__network-lines">
-                  <path d="M96 154 L146 96 L250 84 L320 148 L268 224 L154 212 Z"></path>
-                  <path d="M146 96 L210 156 L268 224"></path>
-                  <path d="M96 154 L210 156 L320 148"></path>
-                  <path d="M154 212 L210 156 L250 84"></path>
-                </g>
-                <g class="blogs-hero__network-rings">
-                  <circle cx="146" cy="96" r="9"></circle>
-                  <circle cx="250" cy="84" r="8"></circle>
-                  <circle cx="320" cy="148" r="9"></circle>
-                  <circle cx="268" cy="224" r="9"></circle>
-                  <circle cx="154" cy="212" r="9"></circle>
-                </g>
-                <g class="blogs-hero__network-nodes">
-                  <circle class="blogs-hero__network-node blogs-hero__network-node--build" cx="146" cy="96" r="4"></circle>
-                  <circle class="blogs-hero__network-node blogs-hero__network-node--learn" cx="250" cy="84" r="4"></circle>
-                  <circle class="blogs-hero__network-node blogs-hero__network-node--share" cx="320" cy="148" r="4"></circle>
-                  <circle class="blogs-hero__network-node blogs-hero__network-node--collaborate" cx="268" cy="224" r="4"></circle>
-                  <circle class="blogs-hero__network-node blogs-hero__network-node--ship" cx="154" cy="212" r="4"></circle>
-                </g>
-              </svg>
-
-              <div class="blogs-hero__network-core">
-                <p class="blogs-hero__network-title">HACKUNION / STORIES</p>
-                <p class="blogs-hero__network-flow">IDEA -&gt; BUILD -&gt; LEARN -&gt; SHARE</p>
-              </div>
-
-              <ul class="blogs-hero__network-tags" aria-hidden="true">
-                <li class="blogs-hero__network-tag blogs-hero__network-tag--builders">BUILDER STORIES</li>
-                <li class="blogs-hero__network-tag blogs-hero__network-tag--community">COMMUNITY</li>
-                <li class="blogs-hero__network-tag blogs-hero__network-tag--build">BUILD &amp; SHIP</li>
-                <li class="blogs-hero__network-tag blogs-hero__network-tag--source">OPEN SOURCE</li>
-                <li class="blogs-hero__network-tag blogs-hero__network-tag--events">EVENTS &amp; EXPERIENCES</li>
-              </ul>
-
-              <span class="blogs-hero__network-signal" aria-hidden="true"></span>
-            </aside>
+        <section class="bs-hero" aria-labelledby="blogs-hero-title">
+          <p class="bs-kicker">The HackUnion blog</p>
+          <h1 id="blogs-hero-title">Stories from people who <em>build.</em></h1>
+          <p>Lessons from the community, practical guides and ideas shaping technology.</p>
+          <div class="bs-photos">
+            <img src="../images/gallery-optimized/2SP00621.jpg" alt="Builders working on laptops" loading="eager" decoding="async" />
+            <img src="../images/gallery-optimized/2SP01508.jpg" alt="Two participants smiling at their computers" loading="lazy" decoding="async" />
+            <img src="../images/gallery-optimized/2SP00513.jpg" alt="A group posing at the welcome desk" loading="lazy" decoding="async" />
           </div>
         </section>
+
+        <div class="bs-net" aria-hidden="true">
+          <svg viewBox="0 0 1050 230" focusable="false">
+            <g class="bs-links">
+              <path d="M90 150L270 70" /><path d="M270 70L450 170" /><path d="M450 170L630 60" /><path d="M630 60L810 150" />
+              <path d="M810 150L960 70" /><path d="M90 150L450 170" /><path d="M450 170L810 150" /><path d="M270 70L630 60" />
+            </g>
+            <g transform="translate(90 150)"><g class="bs-node"><circle r="30" /><circle class="bs-head" cy="-7" r="8" /><path class="bs-head" d="M-15 17q15-24 30 0z" /><text y="54">Developer</text></g></g>
+            <g transform="translate(270 70)"><g class="bs-node" style="animation-delay:-.7s"><circle r="30" /><circle class="bs-head" cy="-7" r="8" /><path class="bs-head" d="M-15 17q15-24 30 0z" /><text y="54">Designer</text></g></g>
+            <g transform="translate(450 170)"><g class="bs-node" style="animation-delay:-1.4s"><circle r="30" /><circle class="bs-head" cy="-7" r="8" /><path class="bs-head" d="M-15 17q15-24 30 0z" /><text y="54">Founder</text></g></g>
+            <g transform="translate(630 60)"><g class="bs-node" style="animation-delay:-2.1s"><circle r="30" /><circle class="bs-head" cy="-7" r="8" /><path class="bs-head" d="M-15 17q15-24 30 0z" /><text y="54">Mentor</text></g></g>
+            <g transform="translate(810 150)"><g class="bs-node" style="animation-delay:-2.8s"><circle r="30" /><circle class="bs-head" cy="-7" r="8" /><path class="bs-head" d="M-15 17q15-24 30 0z" /><text y="54">Open source</text></g></g>
+            <g transform="translate(960 70)"><g class="bs-node" style="animation-delay:-3.5s"><circle r="30" /><circle class="bs-head" cy="-7" r="8" /><path class="bs-head" d="M-15 17q15-24 30 0z" /><text y="54">Student</text></g></g>
+          </svg>
+        </div>
+        <p class="bs-band" aria-hidden="true"><span>Build. <em>Learn.</em> Share. <em>Ship.</em> Build. <em>Learn.</em> Share. <em>Ship.</em> Build. <em>Learn.</em> Share. <em>Ship.</em> Build. <em>Learn.</em> Share. <em>Ship.</em></span></p>
 
         <section class="section blogs-featured" aria-labelledby="blogs-featured-title">
           <div class="container container--wide">
@@ -373,6 +338,7 @@ const renderIndexHtml = () => {
     </div>
 
     <script type="module" src="../src/scripts/main.js"></script>
+    <script type="module" src="../src/scripts/modules/blogs-motion.js"></script>
   </body>
 </html>`;
 };
