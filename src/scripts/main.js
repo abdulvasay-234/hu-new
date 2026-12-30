@@ -9,6 +9,8 @@ import { initTheme } from './modules/theme.js';
 import { initLazyLoading } from './modules/image-lazy-loading.js';
 import { initAccordion } from './modules/accordion.js';
 import { initModal } from './modules/modal.js';
+import { initHomeBuild } from './modules/home-build.js';
+import { initObwHour } from './modules/open-build-week-hour.js';
 import { renderLucideIcons } from './services/icons.js';
 import { setPageMetadata } from './services/seo.js';
 import { siteConfig } from './data/site-config.js';
@@ -198,6 +200,8 @@ const bootstrap = async () => {
   initScrollIndicator();
   initAccordion();
   initModal();
+  initHomeBuild();
+  initObwHour();
 
   void initPageFeatures();
   void renderLucideIcons();

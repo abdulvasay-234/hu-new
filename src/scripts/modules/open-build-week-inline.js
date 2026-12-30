@@ -26,33 +26,26 @@ export const initObwInline = () => {
       .forEach((element) => observer.observe(element));
   }
 
-  const terminal = document.querySelector('[data-obw-terminal]');
-  if (!reducedMotion.matches) {
-    const text = terminal.innerText;
-    terminal.setAttribute('aria-label', text);
-    terminal.textContent = '';
-    let index = 0;
-    const typing = window.setInterval(() => {
-      if (reducedMotion.matches) index = text.length;
-      terminal.textContent = text.slice(0, ++index);
-      if (index >= text.length) window.clearInterval(typing);
-    }, 25);
-  }
-
-  document.querySelectorAll('[data-obw-motion]').forEach((section) => {
-    const button = section.querySelector('[data-obw-pause]');
+  const moments = document.querySelector('#ground-recaps');
+  if (moments) {
+    const pause = moments.querySelector('[data-obw-pause]');
     let paused = false;
-    const update = () => {
-      section.classList.toggle('obw-motion--enabled', !reducedMotion.matches);
-      section.classList.toggle('obw-motion--paused', paused);
-      button.hidden = reducedMotion.matches;
-      button.setAttribute('aria-pressed', String(paused));
-      button.textContent = paused ? 'Resume animation' : 'Pause animation';
+    const updateMomentsMotion = () => {
+      moments.classList.toggle('obw-motion--enabled', !reducedMotion.matches);
+      moments.classList.toggle('obw-motion--paused', paused);
+      if (pause) {
+        pause.hidden = reducedMotion.matches;
+        pause.setAttribute('aria-pressed', String(paused));
+        pause.textContent = paused ? 'Resume animation' : 'Pause animation';
+      }
     };
-    button.addEventListener('click', () => { paused = !paused; update(); });
-    reducedMotion.addEventListener('change', update);
-    update();
-  });
+    pause?.addEventListener('click', () => {
+      paused = !paused;
+      updateMomentsMotion();
+    });
+    reducedMotion.addEventListener('change', updateMomentsMotion);
+    updateMomentsMotion();
+  }
 
   const progress = document.querySelector('[data-obw-progress]');
   const updateProgress = () => {
