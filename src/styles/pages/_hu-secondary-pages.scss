@@ -1,0 +1,197 @@
+.hu-page.hu-foundation:is(.organizers-page, .socials-page, .certificates-page, .brand-kit-page, .not-found-page) {
+  .site-main {
+    background: var(--hu-ivory);
+    color: var(--hu-ink);
+  }
+
+  .site-main :is(.organizers-hero, .socials-hero, .certificates-hero, .brand-kit-hero, .final-cta) {
+    background: var(--hu-ivory);
+  }
+
+  .site-main :is(.organizers-hero__title, .socials-hero .hero__title, .certificates-hero .hero__title, .brand-kit-hero .hero__title) {
+    max-width: 16ch;
+    font-size: clamp(3rem, 8vw, 7.5rem);
+    line-height: .95;
+  }
+
+  .site-main .brand-kit-hero .hero__title {
+    font-size: clamp(2.8rem, 5vw, 5.25rem);
+  }
+
+  .site-main .card h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  }
+
+  .site-main .hero::before,
+  .site-main .hero::after {
+    display: none;
+  }
+
+  .site-main .organizers-hero__copy .badge {
+    width: fit-content;
+  }
+
+  .site-main :is(.organizers-verify-card, .organizers-assistance, .socials-message__card, .certificates-results__right) {
+    border-color: var(--hu-ink);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .site-main :is(.organizers-verified-pill, .organizer-card__chips li, .brand-kit-nav a) {
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--hu-ink);
+  }
+
+  .site-main :is(.organizers-verify-card__title, .organizer-card__role, .organizer-card__meta svg) {
+    color: var(--hu-ink);
+  }
+
+  .site-main :is(.organizer-card__photo-wrap, .brand-kit-logo-card__preview, .brand-kit-color-card__swatch) {
+    border-radius: 0;
+  }
+
+  .site-main :is(.organizer-card__socials a, .organizers-responsibility-card__icon, .socials-hero__social-link, .socials-link-card__icon) {
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: var(--hu-cyan);
+    color: var(--hu-ink);
+  }
+
+  .site-main :is(.organizer-card__socials a, .socials-hero__social-link):is(:hover, :focus-visible) {
+    border-color: var(--hu-ink);
+    background: var(--hu-orange);
+    color: var(--hu-ink);
+  }
+
+  .site-main .socials-link-card {
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .site-main .socials-link-card:is(:hover, :focus-visible) {
+    background: var(--hu-cyan);
+    color: var(--hu-ink);
+    box-shadow: none;
+  }
+
+  .site-main .brand-kit-nav {
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: var(--hu-ivory);
+    backdrop-filter: none;
+  }
+
+  .site-main .brand-kit-nav a:is(:hover, :focus-visible) {
+    background: var(--hu-orange);
+    color: var(--hu-ink);
+  }
+
+  .site-main :is(a, button, input, select):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .site-main .brand-kit-logo-card__actions .button {
+    border-color: var(--hu-ink);
+    background: var(--hu-cyan);
+    color: var(--hu-ink);
+  }
+
+  .site-main .brand-kit-logo-card__actions .button:is(:hover, :focus-visible) {
+    background: var(--hu-orange);
+  }
+
+  .site-main :is(.certificates-image-holder, .certificates-preview-canvas, .certificates-results-skeleton__preview, .certificates-results-skeleton__content span) {
+    border-radius: 0;
+    background: var(--hu-mist);
+    box-shadow: none;
+  }
+
+  .site-main :is(.certificates-search__field input, .certificates-search__field select, .certificates-search__suggestions) {
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: var(--hu-ivory);
+    color: var(--hu-ink);
+    box-shadow: none;
+  }
+
+  .site-main .certificates-search__suggestions li {
+    border-radius: 0;
+  }
+
+  .site-main .certificates-search__suggestions li:is(.is-active, :hover) {
+    background: var(--hu-cyan);
+  }
+
+  .site-main :is(.certificates-results__meta dt, .certificates-results__meta dd, .certificates-results__meta dd a) {
+    color: var(--hu-ink);
+  }
+
+  .site-main .certificates-results__actions .button,
+  .site-main .certificates-event-card .button {
+    border-color: var(--hu-ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--hu-ink);
+    box-shadow: none;
+  }
+
+  .site-main .certificates-results__actions .button--primary {
+    background: var(--hu-cyan);
+  }
+
+  .site-main :is(.certificates-results__actions, .certificates-event-card) .button:is(:hover, :focus-visible) {
+    background: var(--hu-orange);
+  }
+
+  .site-main .certificates-event-card__banner {
+    background: var(--hu-mist);
+  }
+
+  .site-main .final-cta__panel {
+    padding: clamp(2rem, 5vw, 5rem);
+    border-color: var(--hu-ink);
+    background: var(--hu-cyan);
+  }
+
+  .site-main .final-cta__panel::before,
+  .site-main .final-cta__panel::after {
+    display: none;
+  }
+}
+
+.hu-page.hu-foundation:is(.organizers-page, .certificates-page) {
+  :is(.organizer-modal__dialog, .certificates-preview-modal__dialog) {
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: var(--hu-ivory);
+    color: var(--hu-ink);
+    box-shadow: none;
+  }
+
+  :is(.organizer-modal__photo, .organizer-modal__grid section, .certificates-preview-modal__viewport) {
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: var(--hu-ivory);
+  }
+
+  .organizer-modal__role {
+    color: var(--hu-ink);
+  }
+
+  :is(.organizer-modal, .certificates-preview-modal) .button {
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--hu-ink);
+    box-shadow: none;
+  }
+
+  :is(.organizer-modal, .certificates-preview-modal) .button:is(:hover, :focus-visible) {
+    background: var(--hu-orange);
+  }
+}

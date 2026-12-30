@@ -79,6 +79,7 @@ export default defineConfig({
         copilotDevDays2: resolve(__dirname, 'copilot-dev-days/2.0/index.html'),
         obw: resolve(__dirname, 'obw/index.html'),
         coc: resolve(__dirname, 'coc/index.html'),
+        brandKit: resolve(__dirname, 'brand-kit/index.html'),
         organizers: resolve(__dirname, 'organizers/index.html'),
         socials: resolve(__dirname, 'socials/index.html'),
         certificate: resolve(__dirname, 'certificate/index.html'),

@@ -1,17 +1,25 @@
 import { renderLucideIcons } from '../services/icons.js';
 
+const bundledBlogAssets = import.meta.glob('../../../Images/blogs/**/*', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+});
+
 const normalizeBlogAssetPath = (assetPath) => {
   const normalized = String(assetPath)
     .replace(/\\/g, '/')
     .replace(/^\.\//, '')
-    .replace(/^\//, '');
+    .replace(/^\//, '')
+    .replace(/^public\//i, '');
 
   const withPublicImagesRoot = normalized.replace(/^Images\//, 'images/');
 
-  if (/^images\/(champions|organizers)\//i.test(withPublicImagesRoot)) {
-    return withPublicImagesRoot.replace(/^images\/(champions|organizers)\//i, 'images/people-optimized/');
+  if (/^images\/(champions|organizers|mentors)\//i.test(withPublicImagesRoot)) {
+    return withPublicImagesRoot.replace(/^images\/(champions|organizers|mentors)\//i, 'images/people-optimized/');
   }
 
+  if (/^images\/hackunion-logo\.png$/i.test(withPublicImagesRoot)) return 'images/hackunion-logo.png';
   return withPublicImagesRoot;
 };
 
@@ -23,6 +31,9 @@ const buildAssetUrl = (rootPath, assetPath) => {
   if (/^(https?:)?\/\//i.test(assetPath) || assetPath.startsWith('data:')) {
     return assetPath;
   }
+
+  const bundledAsset = bundledBlogAssets[`../../../${assetPath.replace(/^\.\//, '')}`];
+  if (bundledAsset) return bundledAsset;
 
   const cleaned = normalizeBlogAssetPath(assetPath);
   return `${rootPath}${cleaned}`;

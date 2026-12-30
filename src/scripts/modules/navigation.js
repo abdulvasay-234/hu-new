@@ -109,7 +109,7 @@ export const initNavigation = () => {
     }
 
     const focusable = getFocusableElements(siteNav);
-    if (document.body.classList.contains('home-v3') && navToggle) {
+    if ((document.body.classList.contains('home-v3') || document.body.classList.contains('hu-page')) && navToggle) {
       focusable.push(navToggle);
     }
     if (!focusable.length) {
@@ -178,6 +178,10 @@ export const initNavigation = () => {
         const href = link.getAttribute('href') ?? '';
         return text.includes('blog') || href.includes('blogs');
       });
+    }
+
+    if (!currentLink && document.body.classList.contains('hu-page') && currentPath.includes('/copilot-dev-days/')) {
+      currentLink = links.find((link) => (link.getAttribute('href') ?? '').endsWith('#experiences'));
     }
 
     if (!currentLink && currentPath.includes('/copilot-dev-days/')) {

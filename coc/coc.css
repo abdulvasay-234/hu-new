@@ -657,3 +657,86 @@ html {
     animation: none;
   }
 }
+
+.hu-page.hu-foundation.coc-page {
+  --coc-ink: var(--hu-ink);
+  --coc-accent: var(--hu-ink);
+  --coc-warn: var(--hu-ink);
+}
+
+.hu-page.hu-foundation.coc-page .site-main {
+  background: var(--hu-ivory);
+  color: var(--hu-ink);
+}
+
+.hu-page.hu-foundation.coc-page .site-main .coc-hero .hero__title {
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  line-height: .95;
+}
+
+.hu-page.hu-foundation.coc-page .site-main .coc-hero::before,
+.hu-page.hu-foundation.coc-page .site-main .coc-hero::after {
+  display: none;
+}
+
+.hu-page.hu-foundation.coc-page .site-main .card h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.hu-page.hu-foundation.coc-page .site-main .card {
+  border-color: var(--hu-ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hu-page.hu-foundation.coc-page .site-main :is(p, .coc-plain-list, .coc-summary__list) {
+  max-width: 72ch;
+}
+
+.hu-page.hu-foundation.coc-page #responsibilities .coc-placeholder p,
+.hu-page.hu-foundation.coc-page #attribution .coc-attribution-card p {
+  max-width: 72ch;
+  text-align: left;
+}
+
+.hu-page.hu-foundation.coc-page .coc-reading-progress__bar,
+.hu-page.hu-foundation.coc-page .coc-enforcement-step::before {
+  background: var(--hu-cyan);
+}
+
+.hu-page.hu-foundation.coc-page :is(.coc-toc, .coc-toc a, .coc-doc-footer__links a, .coc-note, .coc-help__note, .coc-contact-card__avatar) {
+  border: 1px solid var(--hu-ink);
+  border-radius: 0;
+  background: var(--hu-ivory);
+  color: var(--hu-ink);
+}
+
+.hu-page.hu-foundation.coc-page .coc-toc {
+  backdrop-filter: none;
+}
+
+.hu-page.hu-foundation.coc-page .coc-toc a:is(:hover, :focus-visible, [aria-current='true']) {
+  background: var(--hu-cyan);
+}
+
+.hu-page.hu-foundation.coc-page :is(.coc-summary__closing, .coc-enforcement-step__meta) {
+  color: var(--hu-ink);
+}
+
+.hu-page.hu-foundation.coc-page :is(.coc-help-fab, .coc-top-fab) {
+  border: 1px solid var(--hu-ink);
+  border-radius: 0;
+  background: var(--hu-cyan);
+  color: var(--hu-ink);
+  box-shadow: none;
+}
+
+.hu-page.hu-foundation.coc-page :is(.coc-help-fab, .coc-top-fab):is(:hover, :focus-visible) {
+  background: var(--hu-orange);
+}
+
+.hu-page.hu-foundation.coc-page :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}

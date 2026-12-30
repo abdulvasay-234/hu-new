@@ -939,3 +939,115 @@
     transform: translateY(0);
   }
 }
+
+.hu-page.cdd-page {
+  --cdd-ink: var(--hu-ink);
+  --cdd-accent: var(--hu-ink);
+  --cdd-accent-2: var(--hu-cyan);
+  --cdd-amber: var(--hu-orange);
+  --cdd-edu-green: var(--hu-cyan);
+  --cdd-edu-green-deep: var(--hu-ink);
+  --cdd-surface-soft: var(--hu-ivory);
+
+  .site-main {
+    background: var(--hu-ivory);
+    color: var(--hu-ink);
+  }
+
+  :is(.cdd-hero, .cdd-about, .cdd-inside, .cdd-media, .cdd-partnership, .cdd-final-cta) {
+    background: var(--hu-ivory);
+  }
+
+  :is(.cdd-about, .cdd-media) {
+    background: var(--hu-mist);
+  }
+
+  :is(.cdd-inside, .cdd-final-cta) {
+    background: var(--hu-cyan);
+  }
+
+  :is(.cdd-hero, .cdd-about, .cdd-inside, .cdd-media, .cdd-final-cta, .cdd-current, .cdd-previous, .cdd-community, .cdd-blogs)::before,
+  .cdd-hero::after {
+    display: none;
+  }
+
+  :is(.cdd-hero__partnership, .cdd-label, .cdd-blog-card__chip, .cdd-media__badge, .cdd-edition-card__status) {
+    width: fit-content;
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--hu-ink);
+  }
+
+  .cdd-media__badge {
+    background: var(--hu-ivory);
+  }
+
+  .cdd-editor {
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: var(--hu-ink);
+    box-shadow: none;
+  }
+
+  .cdd-editor__bar {
+    background: var(--hu-ink);
+    border-color: var(--hu-mist);
+  }
+
+  .cdd-editor__lines,
+  .cdd-editor__bar p {
+    color: var(--hu-ivory);
+  }
+
+  .cdd-token--kw,
+  .cdd-token--name {
+    color: var(--hu-cyan);
+  }
+
+  .cdd-token--str {
+    color: var(--hu-orange);
+  }
+
+  .cdd-token--cm {
+    color: var(--hu-mist);
+  }
+
+  .cdd-hero__signals li,
+  .cdd-meta div,
+  .cdd-inside__item,
+  .cdd-partnership__list li {
+    border: 1px solid var(--hu-ink);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--hu-ink);
+  }
+
+  .cdd-timeline__step::before {
+    background: var(--hu-ink);
+  }
+
+  .cdd-timeline__step::after {
+    border-color: var(--hu-ink);
+    background: var(--hu-cyan);
+  }
+
+  .cdd-timeline__index {
+    color: var(--hu-ink);
+  }
+
+  .cdd-current__media,
+  .cdd-previous__media {
+    background: var(--hu-mist);
+  }
+
+  .cdd-final-cta__card {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .site-main :is(.cdd-current__body, .cdd-previous__body, .cdd-partnership__card, .cdd-certificates__card, .cdd-final-cta__card) h2 {
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+  }
+}

@@ -1,5 +1,23 @@
 # HackUnion v2 Design System
 
+## Homepage-aligned foundation
+
+The shared homepage-aligned shell uses `.hu-page`; page content opts into the
+new base components with `.hu-foundation`. About, blogs, projects, Dev Days,
+organizers, socials, certificates, brand kit, Code of Conduct, and the 404
+page use this foundation. The older specifications below are historical and
+do not override the homepage-aligned guidance.
+
+The scoped tokens and components live in `src/styles/pages/_hu-foundation.scss`.
+The palette is ink `#0e2028`, ivory `#f2f0e6`, cyan `#83dde0`, orange
+`#e77c50`, and mist `#b9c9c7`. Use Manrope and Instrument Serif, square
+controls, the shared gutter, and a 65-75 character measure for long reading
+text. Run `npm run styles:compile` after SCSS changes.
+
+Blog shell markup is generated from the homepage by `scripts/page-shell.mjs`;
+edit blog templates in `scripts/generate-blogs.mjs`, not generated HTML.
+OpenBuild Week uses its frozen stylesheet and is excluded from this migration.
+
 ## 1. Design Philosophy
 
 ### Purpose

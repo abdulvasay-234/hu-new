@@ -5,10 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="The page you are looking for does not exist on HackUnion." />
     <title>Page Not Found | HackUnion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles/site.css" />
   </head>
-  <body>
-    <main class="section final-cta" id="main-content">
+  <body class="hu-page hu-foundation not-found-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" data-site-header>
+        <div class="container site-header__inner">
+          <a class="brand" href="./" aria-label="HackUnion home">
+            <img class="brand__logo" src="./images/hackunion-logo.png" alt="HackUnion logo" width="132" height="84" />
+            <span class="brand__lockup">
+              <span class="brand__text">HackUnion</span>
+              <span class="brand__meta">Builder-first technology community</span>
+            </span>
+          </a>
+          <nav class="site-nav" id="site-navigation" aria-label="Primary" data-site-nav>
+            <ul class="site-nav__list" data-nav-list data-nav-static>
+              <li><a class="site-nav__link" href="./">Home</a></li>
+              <li><a class="site-nav__link" href="./blogs/">Blogs</a></li>
+              <li><a class="site-nav__link" href="./#experiences">Events</a></li>
+              <li><a class="site-nav__link" href="./openbuildweek/">OpenBuild Week</a></li>
+              <li><a class="site-nav__link" href="./about/">About</a></li>
+            </ul>
+            <div class="site-nav__mobile-actions">
+              <a class="button button--primary" href="./socials/">Join Community</a>
+            </div>
+          </nav>
+          <div class="site-header__actions">
+            <a class="button button--primary site-header__cta" href="./socials/">Join Community</a>
+          </div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation menu" data-nav-toggle>
+            <span class="nav-toggle__box" aria-hidden="true">
+              <span class="nav-toggle__line"></span>
+              <span class="nav-toggle__line"></span>
+              <span class="nav-toggle__line"></span>
+            </span>
+            <span class="nav-toggle__label">
+              <span class="nav-toggle__label-menu">Menu</span>
+              <span class="nav-toggle__label-close" aria-hidden="true">Close</span>
+            </span>
+          </button>
+        </div>
+      </header>
+    <main class="site-main section final-cta" id="main-content">
       <div class="container container--wide final-cta__container">
         <div class="card final-cta__panel">
           <div class="section-header section-header--center final-cta__header">
@@ -24,132 +65,123 @@
       </div>
     </main>
 
-    <footer class="site-footer" data-site-footer>
-      <div class="container site-footer__inner">
-        <div class="site-footer__top">
-          <div class="site-footer__brand-column">
-            <a class="brand site-footer__brand-link" href="./" aria-label="HackUnion home">
-              <img class="brand__logo" src="./Images/HackUnion-Logo.png" alt="HackUnion logo" width="88" height="88" />
-              <span class="brand__lockup">
-                <span class="brand__text">HackUnion</span>
-                <span class="brand__meta">Builder-first technology community</span>
-              </span>
-            </a>
-            <p class="site-footer__description">HackUnion brings developers, designers, founders, AI engineers, and creators together to build real projects, learn in public, and keep momentum alive.</p>
-            <div class="site-footer__socials" aria-label="HackUnion social links">
-              <a class="site-footer__social-link" href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer" aria-label="HackUnion on GitHub">
-                <span data-lucide="github"></span>
-              </a>
-              <a class="site-footer__social-link" href="https://www.linkedin.com/company/hackunion-in/" target="_blank" rel="noreferrer" aria-label="HackUnion on LinkedIn">
-                <span data-lucide="linkedin"></span>
-              </a>
-              <a class="site-footer__social-link" href="https://x.com" target="_blank" rel="noreferrer" aria-label="HackUnion on X">
-                <span data-lucide="twitter"></span>
-              </a>
-              <a class="site-footer__social-link" href="mailto:hackunion17@gmail.com" aria-label="Email HackUnion">
-                <span data-lucide="mail"></span>
-              </a>
-            </div>
-          </div>
-
-          <div class="site-footer__links-grid">
-            <section class="site-footer__column" aria-labelledby="footer-nav-title">
-              <h2 id="footer-nav-title" class="site-footer__title">Navigation</h2>
-              <nav class="site-footer__nav" aria-label="Footer navigation">
-                <ul class="site-footer__list" data-footer-links>
-                  <li><a href="./">Home</a></li>
-                  <li><a href="./#manifesto">About</a></li>
-                  <li><a href="./certificates/">Certificates</a></li>
-                  <li><a href="./socials/">Socials</a></li>
-                  <li><a href="./#community">Community</a></li>
-                  <li><a href="./#final-cta">Contact</a></li>
-                </ul>
-              </nav>
-            </section>
-
-            <section class="site-footer__column" aria-labelledby="footer-experiences-title">
-              <h2 id="footer-experiences-title" class="site-footer__title">Experiences</h2>
-              <ul class="site-footer__list">
-                <li><a href="./#experiences">Builders Guild</a></li>
-                <li><a href="./#experiences">Community Meetups</a></li>
-                <li><a href="./#experiences">Hackathons</a></li>
-                <li><a href="./#experiences">OpenBuild Week</a></li>
-                <li><a href="./copilot-dev-days/">GitHub Copilot Dev Days</a></li>
-              </ul>
-            </section>
-
-            <section class="site-footer__column" aria-labelledby="footer-resources-title">
-              <h2 id="footer-resources-title" class="site-footer__title">Resources</h2>
-              <ul class="site-footer__list">
-                <li><a href="./#community">Builder Stories</a></li>
-                <li><a href="./#partners">Partner Ecosystem</a></li>
-                <li><a href="./certificates/">Certificates</a></li>
-                <li><a href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer">GitHub Repository</a></li>
-                <li><a href="./#final-cta">Newsletter</a></li>
-              </ul>
-            </section>
-
-            <section class="site-footer__column" aria-labelledby="footer-contact-title">
-              <h2 id="footer-contact-title" class="site-footer__title">Contact</h2>
-              <ul class="site-footer__list site-footer__list--contact">
-                <li><a href="mailto:hackunion17@gmail.com">hackunion17@gmail.com</a></li>
-                <li><a href="./#partners">Partner with HackUnion</a></li>
-                <li><a href="./#community">Volunteer with the Community</a></li>
-                <li><a href="./#final-cta">Request Updates</a></li>
-              </ul>
-            </section>
-          </div>
-        </div>
-
-        <div class="site-footer__middle">
-          <form class="site-footer__newsletter" data-footer-newsletter-form aria-label="Subscribe to HackUnion newsletter" novalidate>
-            <div class="site-footer__newsletter-copy">
-              <h2 class="site-footer__title">Builder updates in your inbox</h2>
-              <p class="site-footer__newsletter-text">Receive event announcements, builder stories, project launches, and community updates.</p>
-            </div>
-            <div class="site-footer__newsletter-row">
-              <label class="site-footer__newsletter-label" for="footer-email">Email address</label>
-              <div class="site-footer__newsletter-controls">
-                <input id="footer-email" name="email" class="site-footer__newsletter-input" type="email" inputmode="email" autocomplete="email" placeholder="you@domain.com" required />
-                <button class="button button--primary" type="submit">Subscribe</button>
+    <footer class="site-footer home-footer theme-ink" data-site-footer>
+        <div class="container site-footer__inner">
+          <a class="home-footer__wordmark" href="./" aria-label="HackUnion home">HackUnion<span aria-hidden="true">.</span></a>
+          <div class="site-footer__top">
+            <div class="site-footer__brand-column">
+              <p class="site-footer__description">HackUnion brings developers, designers, founders, AI engineers, and creators together to build real projects, learn in public, and keep momentum alive.</p>
+              <div class="site-footer__socials" aria-label="HackUnion social links">
+                <a class="site-footer__social-link" href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer" aria-label="HackUnion on GitHub">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                </a>
+                <a class="site-footer__social-link" href="https://www.linkedin.com/company/hackunion-in/" target="_blank" rel="noreferrer" aria-label="HackUnion on LinkedIn">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a class="site-footer__social-link" href="https://www.instagram.com/hackunion.in" target="_blank" rel="noreferrer" aria-label="HackUnion on Instagram">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                </a>
+                <a class="site-footer__social-link" href="mailto:hackunion17@gmail.com" aria-label="Email HackUnion">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </a>
               </div>
-              <p class="site-footer__newsletter-note">Privacy-first. No spam, only high-signal HackUnion updates.</p>
-              <p class="site-footer__newsletter-status" data-footer-newsletter-status aria-live="polite"></p>
             </div>
-          </form>
 
-          <div class="site-footer__utilities">
-            <button class="theme-toggle button button--ghost site-footer__theme-toggle" type="button" aria-label="Activate dark theme" aria-pressed="false" data-theme-toggle>
-              <span class="theme-toggle__glyph" aria-hidden="true">
-                <span class="theme-toggle__sun"></span>
-                <span class="theme-toggle__moon"></span>
-              </span>
-              <span class="theme-toggle__text" data-theme-toggle-text>Dark mode</span>
-            </button>
-            <a class="button button--secondary site-footer__repo-link" href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer">
-              <span data-lucide="github" aria-hidden="true"></span>
-              <span>View Repository</span>
-            </a>
-            <button class="button button--ghost site-footer__back-to-top" type="button" data-back-to-top aria-label="Back to top">
-              <span data-lucide="arrow-up"></span>
-              <span>Back to Top</span>
-            </button>
+            <div class="site-footer__links-grid">
+              <section class="site-footer__column" aria-labelledby="footer-nav-title">
+                <h2 id="footer-nav-title" class="site-footer__title">Navigation</h2>
+                <nav class="site-footer__nav" aria-label="Footer navigation">
+                  <ul class="site-footer__list" data-footer-links>
+                    <li><a href="./">Home</a></li>
+                    <li><a href="./blogs/">Blogs</a></li>
+                    <li><a href="./about/">About</a></li>
+                    <li><a href="./coc/">Code of Conduct</a></li>
+                    <li><a href="./certificates/">Certificates</a></li>
+                    <li><a href="./brand-kit/">Brand Kit</a></li>
+                    <li><a href="./organizers/">Organizers</a></li>
+                    <li><a href="./socials/">Socials</a></li>
+                    <li><a href="./#community">Community</a></li>
+                    <li><a href="./#final-cta">Contact</a></li>
+                  </ul>
+                </nav>
+              </section>
+
+              <section class="site-footer__column" aria-labelledby="footer-experiences-title">
+                <h2 id="footer-experiences-title" class="site-footer__title">Experiences</h2>
+                <ul class="site-footer__list">
+                  <li><a href="./#experiences">Builders Guild</a></li>
+                  <li><a href="./#experiences">Community Meetups</a></li>
+                  <li><a href="./#experiences">Hackathons</a></li>
+                  <li><a href="./#experiences">OpenBuild Week</a></li>
+                  <li><a href="./copilot-dev-days/">GitHub Copilot Dev Days</a></li>
+                </ul>
+              </section>
+
+              <section class="site-footer__column" aria-labelledby="footer-resources-title">
+                <h2 id="footer-resources-title" class="site-footer__title">Resources</h2>
+                <ul class="site-footer__list">
+                  <li><a href="./#stories">Builder Stories</a></li>
+                  <li><a href="./#partners">Partner Ecosystem</a></li>
+                  <li><a href="./certificates/">Certificates</a></li>
+                  <li><a href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer">GitHub Repository</a></li>
+                  <li><a href="./#final-cta">Newsletter</a></li>
+                </ul>
+              </section>
+
+              <section class="site-footer__column" aria-labelledby="footer-contact-title">
+                <h2 id="footer-contact-title" class="site-footer__title">Contact</h2>
+                <ul class="site-footer__list site-footer__list--contact">
+                  <li><a href="mailto:hackunion17@gmail.com">hackunion17@gmail.com</a></li>
+                  <li><a href="./#partners">Partner with HackUnion</a></li>
+                  <li><a href="./#community">Volunteer with the Community</a></li>
+                  <li><a href="./#final-cta">Request Updates</a></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <div class="site-footer__middle">
+            <form class="site-footer__newsletter" data-footer-newsletter-form aria-label="Subscribe to HackUnion newsletter" novalidate>
+              <div class="site-footer__newsletter-copy">
+                <h2 class="site-footer__title">Builder updates in your inbox</h2>
+                <p class="site-footer__newsletter-text">Receive event announcements, builder stories, project launches, and community updates.</p>
+              </div>
+              <div class="site-footer__newsletter-row">
+                <label class="site-footer__newsletter-label" for="footer-email">Email address</label>
+                <div class="site-footer__newsletter-controls">
+                  <input id="footer-email" name="email" class="site-footer__newsletter-input" type="email" inputmode="email" autocomplete="email" placeholder="you@domain.com" required />
+                  <button class="button button--primary" type="submit">Subscribe</button>
+                </div>
+                <p class="site-footer__newsletter-note">Newsletter signup is not connected yet. Email us for updates.</p>
+                <p class="site-footer__newsletter-status" data-footer-newsletter-status aria-live="polite"></p>
+              </div>
+            </form>
+
+            <div class="site-footer__utilities">
+              <a class="button button--secondary site-footer__repo-link" href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>View Repository</span>
+              </a>
+              <button class="button button--ghost site-footer__back-to-top" type="button" data-back-to-top aria-label="Back to top">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                <span>Back to Top</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="site-footer__bottom">
+            <p class="site-footer__copyright">&copy; <span data-footer-year></span> HackUnion. All rights reserved.</p>
+            <nav class="site-footer__legal" aria-label="Legal links">
+              <ul class="site-footer__legal-list">
+                <li><a href="./#final-cta">Privacy</a></li>
+                <li><a href="./#final-cta">Terms</a></li>
+                <li><a href="./coc/">Code of Conduct</a></li>
+              </ul>
+            </nav>
+            <p class="site-footer__signature">Built with love by HackUnion.</p>
           </div>
         </div>
-
-        <div class="site-footer__bottom">
-          <p class="site-footer__copyright">&copy; <span data-footer-year></span> HackUnion. All rights reserved.</p>
-          <nav class="site-footer__legal" aria-label="Legal links">
-            <ul class="site-footer__legal-list">
-              <li><a href="./#final-cta">Privacy</a></li>
-              <li><a href="./#final-cta">Terms</a></li>
-              <li><a href="./#community">Code of Conduct</a></li>
-            </ul>
-          </nav>
-          <p class="site-footer__signature">Built with love by HackUnion.</p>
-        </div>
-      </div>
-    </footer>
+      </footer>
 
     <script>
       (function () {
@@ -185,18 +217,68 @@
         if (homeLink) homeLink.setAttribute('href', rootPath);
         if (blogsLink) blogsLink.setAttribute('href', rootPath + 'blogs/');
 
-        var footer = document.querySelector('[data-site-footer]');
-        if (footer) {
-          var logo = footer.querySelector('img.brand__logo[src^="./"]');
-          if (logo) {
-            logo.setAttribute('src', rootPath + logo.getAttribute('src').slice(2));
-          }
+        var header = document.querySelector('[data-site-header]');
+        var nav = document.querySelector('[data-site-nav]');
+        var toggle = document.querySelector('[data-nav-toggle]');
+        var logo = header.querySelector('img.brand__logo[src^="./"]');
+        if (logo) logo.setAttribute('src', rootPath + logo.getAttribute('src').slice(2));
+        document.querySelectorAll('[data-site-header] a[href^="./"], [data-site-footer] a[href^="./"]').forEach(function (link) {
+          link.setAttribute('href', toRootHref(link.getAttribute('href')));
+        });
 
-          var links = footer.querySelectorAll('a[href^="./"]');
-          links.forEach(function (link) {
-            link.setAttribute('href', toRootHref(link.getAttribute('href')));
-          });
-        }
+        var setMenu = function (open) {
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+          header.classList.toggle('is-menu-open', open);
+          document.body.classList.toggle('is-nav-locked', open);
+          if (open) {
+            nav.setAttribute('data-open', 'true');
+            nav.querySelector('a').focus();
+          } else {
+            nav.removeAttribute('data-open');
+          }
+        };
+        toggle.addEventListener('click', function () {
+          setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        nav.addEventListener('click', function (event) {
+          if (event.target.closest('a')) setMenu(false);
+        });
+        document.addEventListener('keydown', function (event) {
+          if (toggle.getAttribute('aria-expanded') !== 'true') return;
+          if (event.key === 'Escape') {
+            setMenu(false);
+            toggle.focus();
+          } else if (event.key === 'Tab') {
+            var links = Array.from(nav.querySelectorAll('a[href]'));
+            var first = links[0];
+            var last = toggle;
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        });
+        window.matchMedia('(max-width: 1023px)').addEventListener('change', function (event) {
+          if (!event.matches) setMenu(false);
+        });
+
+        document.querySelector('[data-footer-year]').textContent = String(new Date().getFullYear());
+        var newsletter = document.querySelector('[data-footer-newsletter-form]');
+        newsletter.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!newsletter.checkValidity()) {
+            newsletter.reportValidity();
+            return;
+          }
+          document.querySelector('[data-footer-newsletter-status]').textContent = 'Newsletter delivery is not connected yet. Use hackunion17@gmail.com for updates until launch wiring is complete.';
+        });
+        document.querySelector('[data-back-to-top]').addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
 
         if (message && path.indexOf('/blogs/') >= 0) {
           message.textContent = 'This blog article could not be found. It may have moved or the URL may be incorrect.';

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { getValidatedBlogSources, slugify } from './blogs-content.mjs';
+import { buildHeader, buildFooter } from './page-shell.mjs';
 
 const projectRoot = process.cwd();
 const blogsDir = path.join(projectRoot, 'blogs');
@@ -164,186 +165,6 @@ const readBlogPosts = () => {
 
 const toCanonical = (routePath) => new URL(routePath, site.baseUrl).href;
 
-const buildHeader = (depthPrefix, options = {}) => {
-  const blogsCurrent = options.blogsCurrent ? ' aria-current="page"' : '';
-
-  return `
-<header class="site-header" data-site-header>
-  <div class="container site-header__inner">
-    <a class="brand" href="${depthPrefix}" aria-label="HackUnion home">
-      <img class="brand__logo" src="${depthPrefix}Images/HackUnion-Logo.png" alt="HackUnion logo" width="88" height="88" />
-      <span class="brand__lockup">
-        <span class="brand__text">HackUnion</span>
-        <span class="brand__meta">Builder-first technology community</span>
-      </span>
-    </a>
-
-    <nav class="site-nav" id="site-navigation" aria-label="Primary" data-site-nav>
-      <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="${depthPrefix}">Home</a></li>
-        <li><a class="site-nav__link" href="${depthPrefix}about/">About</a></li>
-        <li><a class="site-nav__link site-nav__link--highlight" href="${depthPrefix}openbuildweek/">OpenBuild Week</a></li>
-        <li><a class="site-nav__link" href="${depthPrefix}certificates/">Certificates</a></li>
-        <li><a class="site-nav__link" href="${depthPrefix}blogs/"${blogsCurrent}>Blogs</a></li>
-      </ul>
-      <div class="site-nav__mobile-actions">
-        <button class="theme-toggle theme-toggle--mobile button button--ghost" type="button" aria-label="Activate dark theme" aria-pressed="false" data-theme-toggle>
-          <span class="theme-toggle__glyph" aria-hidden="true">
-            <span class="theme-toggle__sun"></span>
-            <span class="theme-toggle__moon"></span>
-          </span>
-          <span class="theme-toggle__text" data-theme-toggle-text>Dark mode</span>
-        </button>
-        <a class="button button--primary" href="${depthPrefix}socials/">Join Community</a>
-      </div>
-    </nav>
-
-    <div class="site-header__actions">
-      <button class="theme-toggle button button--ghost" type="button" aria-label="Activate dark theme" aria-pressed="false" data-theme-toggle>
-        <span class="theme-toggle__glyph" aria-hidden="true">
-          <span class="theme-toggle__sun"></span>
-          <span class="theme-toggle__moon"></span>
-        </span>
-        <span class="theme-toggle__text" data-theme-toggle-text>Dark mode</span>
-      </button>
-      <a class="button button--primary site-header__cta" href="${depthPrefix}socials/">Join Community</a>
-    </div>
-
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation menu" data-nav-toggle>
-      <span class="nav-toggle__box" aria-hidden="true">
-        <span class="nav-toggle__line"></span>
-        <span class="nav-toggle__line"></span>
-        <span class="nav-toggle__line"></span>
-      </span>
-      <span class="nav-toggle__label">
-        <span class="nav-toggle__label-menu">Menu</span>
-        <span class="nav-toggle__label-close" aria-hidden="true">Close</span>
-      </span>
-    </button>
-  </div>
-</header>`;
-};
-
-const buildFooter = (depthPrefix, emailId) => `
-<footer class="site-footer" data-site-footer>
-  <div class="container site-footer__inner">
-    <div class="site-footer__top">
-      <div class="site-footer__brand-column">
-        <a class="brand site-footer__brand-link" href="${depthPrefix}" aria-label="HackUnion home">
-          <img class="brand__logo" src="${depthPrefix}Images/HackUnion-Logo.png" alt="HackUnion logo" width="88" height="88" />
-          <span class="brand__lockup">
-            <span class="brand__text">HackUnion</span>
-            <span class="brand__meta">Builder-first technology community</span>
-          </span>
-        </a>
-        <p class="site-footer__description">HackUnion brings developers, designers, founders, AI engineers, and creators together to build real projects, learn in public, and keep momentum alive.</p>
-        <div class="site-footer__socials" aria-label="HackUnion social links">
-          <a class="site-footer__social-link" href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer" aria-label="HackUnion on GitHub"><span data-lucide="github"></span></a>
-          <a class="site-footer__social-link" href="https://www.linkedin.com/company/hackunion-in/" target="_blank" rel="noreferrer" aria-label="HackUnion on LinkedIn"><span data-lucide="linkedin"></span></a>
-          <a class="site-footer__social-link" href="https://x.com" target="_blank" rel="noreferrer" aria-label="HackUnion on X"><span data-lucide="twitter"></span></a>
-          <a class="site-footer__social-link" href="mailto:hackunion17@gmail.com" aria-label="Email HackUnion"><span data-lucide="mail"></span></a>
-        </div>
-      </div>
-
-      <div class="site-footer__links-grid">
-        <section class="site-footer__column" aria-labelledby="footer-nav-title">
-          <h2 id="footer-nav-title" class="site-footer__title">Navigation</h2>
-          <nav class="site-footer__nav" aria-label="Footer navigation">
-            <ul class="site-footer__list" data-footer-links>
-              <li><a href="${depthPrefix}">Home</a></li>
-              <li><a href="${depthPrefix}#manifesto">About</a></li>
-              <li><a href="${depthPrefix}certificates/">Certificates</a></li>
-              <li><a href="${depthPrefix}socials/">Socials</a></li>
-              <li><a href="${depthPrefix}#community">Community</a></li>
-              <li><a href="${depthPrefix}#final-cta">Contact</a></li>
-            </ul>
-          </nav>
-        </section>
-
-        <section class="site-footer__column" aria-labelledby="footer-experiences-title">
-          <h2 id="footer-experiences-title" class="site-footer__title">Experiences</h2>
-          <ul class="site-footer__list">
-            <li><a href="${depthPrefix}#experiences">Builders Guild</a></li>
-            <li><a href="${depthPrefix}#experiences">Community Meetups</a></li>
-            <li><a href="${depthPrefix}#experiences">Hackathons</a></li>
-            <li><a href="${depthPrefix}#experiences">OpenBuild Week</a></li>
-            <li><a href="${depthPrefix}copilot-dev-days/">GitHub Copilot Dev Days</a></li>
-          </ul>
-        </section>
-
-        <section class="site-footer__column" aria-labelledby="footer-resources-title">
-          <h2 id="footer-resources-title" class="site-footer__title">Resources</h2>
-          <ul class="site-footer__list">
-            <li><a href="${depthPrefix}#community">Builder Stories</a></li>
-            <li><a href="${depthPrefix}#partners">Partner Ecosystem</a></li>
-            <li><a href="${depthPrefix}certificates/">Certificates</a></li>
-            <li><a href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer">GitHub Repository</a></li>
-            <li><a href="${depthPrefix}#final-cta">Newsletter</a></li>
-          </ul>
-        </section>
-
-        <section class="site-footer__column" aria-labelledby="footer-contact-title">
-          <h2 id="footer-contact-title" class="site-footer__title">Contact</h2>
-          <ul class="site-footer__list site-footer__list--contact">
-            <li><a href="mailto:hackunion17@gmail.com">hackunion17@gmail.com</a></li>
-            <li><a href="${depthPrefix}#partners">Partner with HackUnion</a></li>
-            <li><a href="${depthPrefix}#community">Volunteer with the Community</a></li>
-            <li><a href="${depthPrefix}#final-cta">Request Updates</a></li>
-          </ul>
-        </section>
-      </div>
-    </div>
-
-    <div class="site-footer__middle">
-      <form class="site-footer__newsletter" data-footer-newsletter-form aria-label="Subscribe to HackUnion newsletter" novalidate>
-        <div class="site-footer__newsletter-copy">
-          <h2 class="site-footer__title">Builder updates in your inbox</h2>
-          <p class="site-footer__newsletter-text">Receive event announcements, builder stories, project launches, and community updates.</p>
-        </div>
-        <div class="site-footer__newsletter-row">
-          <label class="site-footer__newsletter-label" for="${emailId}">Email address</label>
-          <div class="site-footer__newsletter-controls">
-            <input id="${emailId}" name="email" class="site-footer__newsletter-input" type="email" inputmode="email" autocomplete="email" placeholder="you@domain.com" required />
-            <button class="button button--primary" type="submit">Subscribe</button>
-          </div>
-          <p class="site-footer__newsletter-note">Privacy-first. No spam, only high-signal HackUnion updates.</p>
-          <p class="site-footer__newsletter-status" data-footer-newsletter-status aria-live="polite"></p>
-        </div>
-      </form>
-
-      <div class="site-footer__utilities">
-        <button class="theme-toggle button button--ghost site-footer__theme-toggle" type="button" aria-label="Activate dark theme" aria-pressed="false" data-theme-toggle>
-          <span class="theme-toggle__glyph" aria-hidden="true">
-            <span class="theme-toggle__sun"></span>
-            <span class="theme-toggle__moon"></span>
-          </span>
-          <span class="theme-toggle__text" data-theme-toggle-text>Dark mode</span>
-        </button>
-        <a class="button button--secondary site-footer__repo-link" href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer">
-          <span data-lucide="github" aria-hidden="true"></span>
-          <span>View Repository</span>
-        </a>
-        <button class="button button--ghost site-footer__back-to-top" type="button" data-back-to-top aria-label="Back to top">
-          <span data-lucide="arrow-up"></span>
-          <span>Back to Top</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="site-footer__bottom">
-      <p class="site-footer__copyright">&copy; <span data-footer-year></span> HackUnion. All rights reserved.</p>
-      <nav class="site-footer__legal" aria-label="Legal links">
-        <ul class="site-footer__legal-list">
-          <li><a href="${depthPrefix}#final-cta">Privacy</a></li>
-          <li><a href="${depthPrefix}#final-cta">Terms</a></li>
-          <li><a href="${depthPrefix}#community">Code of Conduct</a></li>
-        </ul>
-      </nav>
-      <p class="site-footer__signature">Built with love by HackUnion.</p>
-    </div>
-  </div>
-</footer>`;
-
 const renderTagLinks = (tags, prefix) => tags.map((tag) => (
   `<a class="blog-tag" href="${prefix}?tag=${encodeURIComponent(tag)}">${tag}</a>`
 )).join('');
@@ -422,6 +243,9 @@ const renderIndexHtml = () => {
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
     <meta name="twitter:image" content="${toCanonical('og/hackunion-home.svg')}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles/site.css" />
     <link rel="manifest" href="../manifest.webmanifest" />
     <link rel="icon" href="../favicon_io/HU/favicon.ico" sizes="any" />
@@ -430,7 +254,7 @@ const renderIndexHtml = () => {
     <title>${title}</title>
   </head>
   <body
-    class="blogs-page"
+    class="hu-page hu-foundation blogs-page"
     data-page="blogs-index"
     data-seo-title="${title}"
     data-seo-description="${description}"
@@ -627,6 +451,9 @@ const renderArticleHtml = (post, context) => {
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
     <meta name="twitter:image" content="${ogImage}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../../styles/site.css" />
     <link rel="manifest" href="../../manifest.webmanifest" />
     <link rel="icon" href="../../favicon_io/HU/favicon.ico" sizes="any" />
@@ -637,7 +464,7 @@ const renderArticleHtml = (post, context) => {
     <script type="application/ld+json">${JSON.stringify(authorSchema)}</script>
   </head>
   <body
-    class="blogs-page blogs-page--article"
+    class="hu-page hu-foundation blogs-page blogs-page--article"
     data-page="blogs-article"
     data-seo-title="${title}"
     data-seo-description="${description}"
