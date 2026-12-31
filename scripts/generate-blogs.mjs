@@ -524,6 +524,7 @@ const renderArticleHtml = (post, context) => {
     </div>
 
     <script type="module" src="../../src/scripts/main.js"></script>
+    <script type="module" src="../../src/scripts/modules/blog-article-reading.js"></script>
   </body>
 </html>`;
 };
