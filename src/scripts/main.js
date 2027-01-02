@@ -137,6 +137,16 @@ const featureLoaders = [
     selector: '[data-copilot-dev-days-app]',
     importer: () => import('./modules/copilot-dev-days.js'),
     exportName: 'initCopilotDevDays'
+  },
+  {
+    selector: '[data-bg-scene]',
+    importer: () => import('./modules/guild.js'),
+    exportName: 'initBuildersGuild'
+  },
+  {
+    selector: '[data-bd-replay]',
+    importer: () => import('./modules/builders-day.js'),
+    exportName: 'initBuildersDay'
   }
 ];
 

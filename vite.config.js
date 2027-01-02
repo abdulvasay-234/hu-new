@@ -74,6 +74,8 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         about: resolve(__dirname, 'about/index.html'),
         events: resolve(__dirname, 'events/index.html'),
+        buildersGuild: resolve(__dirname, 'buildersguild/index.html'),
+        buildersDay: resolve(__dirname, 'buildersday/index.html'),
         openbuildweek: resolve(__dirname, 'openbuildweek/index.html'),
         copilotDevDays: resolve(__dirname, 'copilot-dev-days/index.html'),
         copilotDevDays1: resolve(__dirname, 'copilot-dev-days/1.0/index.html'),

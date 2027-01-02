@@ -31,6 +31,8 @@ const defaultCategories = [
 const staticSitemapRoutes = [
   '',
   'about/',
+  'buildersguild/',
+  'buildersday/',
   'openbuildweek/',
   'copilot-dev-days/',
   'copilot-dev-days/1.0/',
