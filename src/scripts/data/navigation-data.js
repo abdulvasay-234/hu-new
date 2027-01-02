@@ -1,7 +1,7 @@
 export const primaryNavigation = [
   { label: 'Home', href: './' },
   { label: 'Blogs', href: './blogs/' },
-  { label: 'Events', href: './#experiences' },
+  { label: 'Events', href: './events/' },
   { label: 'OpenBuild Week', href: './openbuildweek/', featured: true },
   { label: 'About', href: './about/' }
 ];

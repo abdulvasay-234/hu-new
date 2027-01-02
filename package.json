@@ -8,7 +8,7 @@
     "blogs:validate": "node scripts/validate-blogs.mjs",
     "blogs:generate": "node scripts/generate-blogs.mjs",
     "obw:generate": "node scripts/generate-obw.mjs",
-    "styles:compile": "mkdir -p styles public/styles && sass src/styles/main.scss styles/site.css --no-source-map --style=expanded && cp styles/site.css public/styles/site.css",
+    "styles:compile": "mkdir -p styles public/styles && sass src/styles/main.scss styles/site.css --no-source-map --style=expanded && cp styles/site.css public/styles/site.css && sass src/styles/openbuildweek-show.scss styles/openbuildweek-show.css --no-source-map --style=expanded",
     "styles:watch": "mkdir -p styles && sass src/styles/main.scss styles/site.css --no-source-map --style=expanded --watch --poll",
     "predev": "npm run blogs:validate && npm run blogs:generate && npm run obw:generate && npm run styles:compile",
     "prebuild": "npm run blogs:validate && npm run blogs:generate && npm run obw:generate && npm run styles:compile",

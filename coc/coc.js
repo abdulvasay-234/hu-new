@@ -1,191 +1,177 @@
-const setLastUpdated = () => {
-  const targets = Array.from(document.querySelectorAll('[data-coc-last-updated]'));
+// Paste a form link here (for example a Google Form that does not collect emails)
+// to offer anonymous reporting. Leave it empty until that form exists.
+const ANONYMOUS_FORM_URL = '';
+const REPORT_EMAIL = 'hackunion17@gmail.com';
 
-  if (!targets.length) {
-    return;
-  }
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
 
-  const dateValue = targets[0].getAttribute('data-date') || new Date().toISOString().split('T')[0];
-  const date = new Date(dateValue);
+const initCircle = () => {
+  const svg = document.querySelector('[data-cc-net]');
+  if (!svg) return;
+  const colours = ['#e77c50', '#83dde0', '#0e2028', '#b9c9c7'];
+  const shapes = [
+    'M0-26a26 26 0 1 1 0 52a26 26 0 1 1 0-52z', 'M-23-23h46v46h-46z', 'M0-30L28 22H-28z',
+    'M0-30L26-15V15L0 30L-26 15V-15z', 'M-26 26V0a26 26 0 0 1 52 0v26z', 'M0-32L32 0L0 32L-32 0z',
+    'M-10-28h20v18h18v20h-18v18h-20v-18h-18v-20h18z'
+  ];
+  const links = document.createElementNS(NS, 'g');
+  const dots = document.createElementNS(NS, 'g');
+  svg.append(links, dots);
+  const nodes = [];
 
-  if (Number.isNaN(date.getTime())) {
-    targets.forEach((target) => {
-      target.textContent = dateValue;
+  const add = (isYou) => {
+    const i = nodes.length;
+    // golden-angle spiral keeps every newcomer in open space
+    const radius = 48 * Math.sqrt(i + 0.6);
+    const angle = i * 2.39996;
+    const node = { x: 300 + radius * Math.cos(angle) * 1.05, y: 300 + radius * Math.sin(angle) * 1.05, phase: Math.random() * 6 };
+    const g = document.createElementNS(NS, 'g');
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', shapes[i % shapes.length]);
+    path.setAttribute('fill', isYou ? '#e77c50' : colours[i % colours.length]);
+    path.setAttribute('stroke', '#0e2028');
+    path.setAttribute('stroke-width', isYou ? 5 : 2);
+    path.setAttribute('class', 'cc-shape');
+    path.style.animationDelay = calm || i >= 18 ? '0s' : `${i * 0.09}s`;
+    g.append(path);
+    dots.append(g);
+    node.g = g;
+    // link to the two nearest people already here
+    node.links = [...nodes]
+      .sort((a, b) => Math.hypot(a.x - node.x, a.y - node.y) - Math.hypot(b.x - node.x, b.y - node.y))
+      .slice(0, 2)
+      .map((other) => {
+        const line = document.createElementNS(NS, 'line');
+        line.setAttribute('class', 'cc-link');
+        line.setAttribute('pathLength', '1');
+        links.append(line);
+        return { line, other };
+      });
+    nodes.push(node);
+  };
+
+  const place = (time) => {
+    nodes.forEach((n) => {
+      n.cx = n.x + (calm ? 0 : Math.sin(time / 900 + n.phase) * 7);
+      n.cy = n.y + (calm ? 0 : Math.cos(time / 1100 + n.phase) * 7);
+      n.g.setAttribute('transform', `translate(${n.cx},${n.cy})`);
     });
-    return;
-  }
-
-  const formatted = date.toLocaleDateString('en-IN', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
-
-  targets.forEach((target) => {
-    target.textContent = formatted;
-  });
-};
-
-const initReadingProgress = () => {
-  const progressBar = document.querySelector('[data-reading-progress]');
-
-  if (!progressBar) {
-    return;
-  }
-
-  const updateProgress = () => {
-    const doc = document.documentElement;
-    const maxScrollable = doc.scrollHeight - window.innerHeight;
-
-    if (maxScrollable <= 0) {
-      progressBar.style.width = '0%';
-      return;
-    }
-
-    const progress = Math.min(100, Math.max(0, (window.scrollY / maxScrollable) * 100));
-    progressBar.style.width = `${progress.toFixed(2)}%`;
+    nodes.forEach((n) => n.links.forEach(({ line, other }) => {
+      line.setAttribute('x1', n.cx);
+      line.setAttribute('y1', n.cy);
+      line.setAttribute('x2', other.cx);
+      line.setAttribute('y2', other.cy);
+    }));
   };
 
-  updateProgress();
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', updateProgress);
-};
+  for (let i = 0; i < 18; i += 1) add(false);
+  place(0);
 
-const initScrollTop = () => {
-  const button = document.querySelector('[data-scroll-top]');
-
-  if (!button) {
-    return;
-  }
-
-  const updateVisibility = () => {
-    const shouldShow = window.scrollY > 360;
-    button.classList.toggle('is-visible', shouldShow);
-  };
-
-  button.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
-
-  updateVisibility();
-  window.addEventListener('scroll', updateVisibility, { passive: true });
-};
-
-const initSectionDecorators = () => {
-  const iconMap = {
-    tldr: 'sparkles',
-    pledge: 'handshake',
-    standards: 'scale',
-    responsibilities: 'shield-check',
-    scope: 'globe',
-    reporting: 'flag',
-    help: 'life-buoy',
-    enforcement: 'gavel',
-    faq: 'circle-help',
-    attribution: 'scroll-text'
-  };
-
-  const sections = Array.from(document.querySelectorAll('main section[id]'));
-
-  sections.forEach((section) => {
-    const id = section.id;
-    const eyebrow = section.querySelector('.section-header__eyebrow');
-
-    if (eyebrow && iconMap[id] && !eyebrow.querySelector('[data-lucide]')) {
-      const icon = document.createElement('span');
-      icon.setAttribute('data-lucide', iconMap[id]);
-      icon.setAttribute('aria-hidden', 'true');
-      eyebrow.prepend(icon);
+  const button = document.querySelector('[data-cc-add]');
+  const count = document.querySelector('[data-cc-count]');
+  let joined = 0;
+  button?.addEventListener('click', () => {
+    add(true);
+    place(performance.now());
+    joined += 1;
+    count.textContent = 'You’re in. There is room for the next person too.';
+    if (joined >= 14) {
+      button.disabled = true;
+      count.textContent = 'The circle is full here. The community isn’t.';
     }
   });
+
+  if (!calm) {
+    let visible = true;
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(svg);
+    const tick = (time) => {
+      if (visible) place(time);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 };
 
-const initHelpFab = () => {
-  const button = document.querySelector('[data-help-fab]');
-  const helpSection = document.querySelector('#help');
-
-  if (!button || !helpSection) {
-    return;
-  }
-
-  button.addEventListener('click', () => {
-    helpSection.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-  });
+const initHello = () => {
+  const holder = document.querySelector('[data-cc-hello]');
+  if (!holder || calm) return;
+  const words = [['en', 'Welcome'], ['te', 'స్వాగతం'], ['hi', 'स्वागत है'], ['ur', 'خوش آمدید'], ['ta', 'நல்வரவு'], ['kn', 'ಸ್ವಾಗತ'], ['bn', 'স্বাগতম']];
+  let i = 0;
+  // stops after two rounds so nothing moves forever beside the text
+  const id = setInterval(() => {
+    i += 1;
+    const [lang, text] = words[i % words.length];
+    const span = document.createElement('span');
+    span.lang = lang;
+    span.dir = 'auto';
+    span.textContent = text;
+    holder.replaceChildren(span);
+    if (i === words.length * 2) clearInterval(id);
+  }, 1600);
 };
 
-const initSectionLinkState = () => {
-  const links = Array.from(document.querySelectorAll('.coc-toc a[href^="#"]'));
-
-  if (!links.length || !window.IntersectionObserver) {
-    return;
+const initScroll = () => {
+  const pledge = document.querySelector('[data-cc-words]');
+  if (pledge && !calm) {
+    pledge.innerHTML = pledge.textContent.trim().split(' ').map((w) => `<span>${w}</span>`).join(' ');
+    const words = [...pledge.children];
+    const draw = () => {
+      const r = pledge.getBoundingClientRect();
+      const p = (window.innerHeight * 0.9 - r.top) / (r.height + window.innerHeight * 0.25);
+      words.forEach((w, i) => w.classList.toggle('on', i < p * words.length));
+    };
+    window.addEventListener('scroll', draw, { passive: true });
+    window.addEventListener('resize', draw);
+    draw();
   }
 
-  const sections = links
-    .map((link) => {
-      const id = link.getAttribute('href');
-      if (!id) {
-        return null;
-      }
+  const items = document.querySelectorAll('[data-cc-reveal]');
+  if (calm || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('in');
+    observer.unobserve(entry.target);
+  }), { threshold: 0.2 });
+  items.forEach((item) => { item.classList.add('cc-wait'); observer.observe(item); });
+};
 
-      const section = document.querySelector(id);
-      if (!section) {
-        return null;
-      }
-
-      return { link, section };
-    })
-    .filter(Boolean);
-
-  if (!sections.length) {
-    return;
-  }
-
-  const setActive = (activeLink) => {
-    sections.forEach(({ link }) => {
-      if (link === activeLink) {
-        link.setAttribute('aria-current', 'true');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
+const initReport = () => {
+  const form = document.querySelector('[data-cc-form]');
+  if (!form) return;
+  const status = form.querySelector('[data-cc-status]');
+  const build = () => {
+    const data = new FormData(form);
+    const value = (name) => String(data.get(name) || '').trim() || 'Not given';
+    return `What happened:\n${value('what')}\n\nWhere: ${value('where')}\nWhen: ${value('when')}\nWho was involved: ${value('who')}\nContact me: ${value('contact')}`;
   };
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) {
-        return;
-      }
-
-      const match = sections.find(({ section }) => section === entry.target);
-      if (match) {
-        setActive(match.link);
-      }
-    });
-  }, {
-    threshold: 0.35,
-    rootMargin: '-20% 0px -50% 0px'
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    window.location.href = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent('Code of Conduct report')}&body=${encodeURIComponent(build())}`;
+    status.textContent = `Your email app should open. Press send there. If nothing opens, use “Copy report” and email ${REPORT_EMAIL}.`;
   });
 
-  sections.forEach(({ section }) => observer.observe(section));
+  form.querySelector('[data-cc-copy]').addEventListener('click', async () => {
+    if (!form.reportValidity()) return;
+    try {
+      await navigator.clipboard.writeText(build());
+      status.textContent = `Copied. Paste it into an email to ${REPORT_EMAIL}.`;
+    } catch {
+      status.textContent = `Couldn’t copy here. Please email ${REPORT_EMAIL} and describe what happened.`;
+    }
+  });
+
+  if (ANONYMOUS_FORM_URL) {
+    const link = form.querySelector('[data-cc-anon-link]');
+    link.href = ANONYMOUS_FORM_URL;
+    link.hidden = false;
+    const answer = document.querySelector('[data-cc-anon]');
+    if (answer) answer.textContent = 'Yes. Use the anonymous report link in the reporting section. Without contact details we may not be able to follow up with you.';
+  }
 };
 
-const bootstrapCocPage = () => {
-  setLastUpdated();
-  initReadingProgress();
-  initHelpFab();
-  initScrollTop();
-  initSectionDecorators();
-  initSectionLinkState();
-};
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', bootstrapCocPage, { once: true });
-} else {
-  bootstrapCocPage();
-}
+initCircle();
+initHello();
+initScroll();
+initReport();

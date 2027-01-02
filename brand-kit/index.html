@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles/site.css" />
     <link rel="manifest" href="../manifest.webmanifest" />
     <link rel="icon" href="../favicon_io/HU/favicon.ico" sizes="any" />
@@ -104,7 +105,7 @@
             <ul class="site-nav__list" data-nav-list data-nav-static>
               <li><a class="site-nav__link" href="../">Home</a></li>
               <li><a class="site-nav__link" href="../blogs/">Blogs</a></li>
-              <li><a class="site-nav__link" href="../#experiences">Events</a></li>
+              <li><a class="site-nav__link" href="../events/">Events</a></li>
               <li><a class="site-nav__link" href="../openbuildweek/">OpenBuild Week</a></li>
               <li><a class="site-nav__link" href="../about/">About</a></li>
             </ul>
@@ -130,314 +131,166 @@
       </header>
 
       <main id="main-content" class="site-main">
-        <section class="hero section brand-kit-hero" aria-labelledby="brand-kit-title">
-          <div class="container container--wide brand-kit-hero__inner">
-            <div class="brand-kit-hero__content stack stack--lg">
-              <p class="eyebrow hero__eyebrow">Official Brand Kit</p>
-              <h1 id="brand-kit-title" class="hero__title">Everything you need to use HackUnion branding correctly.</h1>
-              <p class="hero__text">A single source for organizers, partners, speakers, colleges, sponsors, and community members to access official HackUnion and OpenBuild Week branding assets.</p>
-            </div>
+        <header class="bk-top">
+          <h1>Grab the logo.<br />Keep it sharp.</h1>
+          <div class="bk-top__side">
+            <p>Official HackUnion and OpenBuild Week logos, colours and type, for your poster, slide, banner or sponsor page.</p>
+            <a class="bk-btn bk-btn--ink" href="../brand-kit-assets/hackunion-logos.zip" data-bk-logo-archive download>Download every logo (ZIP)</a>
+          </div>
+        </header>
 
-            <aside class="brand-kit-hero__highlight card" aria-label="Brand kit highlights" data-animate>
-              <h2>Inside the kit</h2>
-              <ul class="brand-kit-hero__list">
-                <li>HackUnion + OpenBuild Week logos</li>
-                <li>Official color tokens with HEX copy</li>
-                <li>Do's and don'ts for logo usage</li>
-                <li>Ready-to-download ZIP packages</li>
-              </ul>
-              <p class="brand-kit-hero__note">Need custom lockups or approval support? Reach out to <a href="mailto:hackunion17@gmail.com">hackunion17@gmail.com</a>.</p>
-            </aside>
+        <nav class="bk-jump" aria-label="On this page">
+          <a href="#logos">Logos</a>
+          <a href="#usage">Usage</a>
+          <a href="#colours">Colours</a>
+          <a href="#type">Type</a>
+          <a href="#openbuildweek">OpenBuild Week</a>
+          <a href="#questions">Questions</a>
+        </nav>
+
+        <section id="logos" class="bk-stage" aria-label="HackUnion logo picker" data-bk-stage>
+          <div class="bk-board" data-bg="ivory" data-lockup="horizontal">
+            <img class="bk-board__logo" src="../brand-kit-assets/hackunion-horizontal-colour.png" alt="HackUnion horizontal colour logo" width="2592" height="479" />
+          </div>
+          <div class="bk-panel">
+            <p>Choose an official logo layout and colour. The download always matches your selection.</p>
+            <fieldset class="bk-lockups">
+              <legend>Logo layout</legend>
+              <label title="Horizontal"><input type="radio" name="lockup" value="horizontal" checked aria-label="Horizontal" /><span>Horizontal</span></label>
+              <label title="Stacked"><input type="radio" name="lockup" value="stacked" aria-label="Stacked" /><span>Stacked</span></label>
+            </fieldset>
+            <fieldset class="bk-variants">
+              <legend>Logo colour</legend>
+              <label title="Full colour"><input type="radio" name="variant" value="colour" checked aria-label="Full colour" /><span>Colour</span></label>
+              <label title="Black"><input type="radio" name="variant" value="black" aria-label="Black" /><span>Black</span></label>
+              <label title="White"><input type="radio" name="variant" value="white" aria-label="White" /><span>White</span></label>
+            </fieldset>
+            <fieldset class="bk-grounds">
+              <legend>Preview background</legend>
+              <label title="Ivory"><input type="radio" name="bg" value="ivory" checked aria-label="Ivory" /><span style="--g: #f2f0e6">Ivory</span></label>
+              <label title="White"><input type="radio" name="bg" value="white" aria-label="White background" /><span style="--g: #ffffff">White</span></label>
+              <label title="Ink"><input type="radio" name="bg" value="ink" aria-label="Ink" /><span style="--g: #0e2028">Ink</span></label>
+              <label title="Black"><input type="radio" name="bg" value="black" aria-label="Black background" /><span style="--g: #000000">Black</span></label>
+            </fieldset>
+            <p class="bk-note" data-bk-note aria-live="polite">Colour and black logos use light backgrounds; white logos use dark backgrounds.</p>
+            <a class="bk-btn bk-btn--orange" data-bk-download href="../brand-kit-assets/hackunion-horizontal-colour.png" download="hackunion-horizontal-colour.png">Download PNG</a>
+            <p class="bk-file">Selected file: <span data-bk-name>hackunion-horizontal-colour.png</span></p>
           </div>
         </section>
 
-        <section id="hackunion-logos" class="section" aria-labelledby="hackunion-logos-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">HackUnion Logos</p>
-              <h2 id="hackunion-logos-title" class="section-header__title">Official HackUnion logo assets.</h2>
-              <p class="section-header__text">Use these files for event pages, collaboration announcements, campus updates, and ecosystem communication.</p>
+        <details class="bk-files">
+          <summary>Download individual HackUnion logo files</summary>
+          <ul>
+            <li><a href="../brand-kit-assets/hackunion-horizontal-colour.png" data-bk-logo-file="hackunion-horizontal-colour.png" download>Horizontal colour</a></li>
+            <li><a href="../brand-kit-assets/hackunion-horizontal-black.png" data-bk-logo-file="hackunion-horizontal-black.png" download>Horizontal black</a></li>
+            <li><a href="../brand-kit-assets/hackunion-horizontal-white.png" data-bk-logo-file="hackunion-horizontal-white.png" download>Horizontal white</a></li>
+            <li><a href="../brand-kit-assets/hackunion-stacked-colour.png" data-bk-logo-file="hackunion-stacked-colour.png" download>Stacked colour</a></li>
+            <li><a href="../brand-kit-assets/hackunion-stacked-black.png" data-bk-logo-file="hackunion-stacked-black.png" download>Stacked black</a></li>
+            <li><a href="../brand-kit-assets/hackunion-stacked-white.png" data-bk-logo-file="hackunion-stacked-white.png" download>Stacked white</a></li>
+            <li><a href="../brand-kit-assets/hackunion-logos.zip" data-bk-logo-archive download>All HackUnion logos (ZIP)</a></li>
+          </ul>
+        </details>
+
+        <section id="usage" class="bk-break" aria-labelledby="bk-break-title">
+          <div class="bk-break__copy">
+            <h2 id="bk-break-title">Go on, try to break it.</h2>
+            <p>Builders poke at things. Do it here, not on the event poster.</p>
+            <div class="bk-break__buttons" role="group" aria-label="Ways people break the logo">
+              <button type="button" data-break="stretch">Stretch it</button>
+              <button type="button" data-break="rotate">Tilt it</button>
+              <button type="button" data-break="recolour">Recolour it</button>
+              <button type="button" data-break="effects">Add a glow</button>
+              <button type="button" data-break="crop">Crop it</button>
+              <button type="button" data-break="clutter">Crowd it</button>
+              <button type="button" class="is-fix" data-break="">Put it back</button>
             </div>
-
-            <div class="brand-kit-logo-grid" data-stagger>
-              <article class="card brand-kit-logo-card">
-                <div class="brand-kit-logo-card__preview" aria-label="HackUnion logo preview">
-                  <img src="./images/hu/Official.jpg" alt="HackUnion official logo" loading="lazy" decoding="async" />
-                </div>
-                <div class="brand-kit-logo-card__body">
-                  <h3>HackUnion Official Logo</h3>
-                  <p>Primary horizontal mark for general usage across event pages and partner collaterals.</p>
-                  <div class="brand-kit-logo-card__actions">
-                    <a class="button button--secondary" href="./images/hu/Official.jpg" download>JPG Download</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="card brand-kit-logo-card">
-                <div class="brand-kit-logo-card__preview" aria-label="HackUnion vertical logo preview">
-                  <img src="./images/hu/Official-vertical.jpg" alt="HackUnion official vertical logo" loading="lazy" decoding="async" />
-                </div>
-                <div class="brand-kit-logo-card__body">
-                  <h3>HackUnion Official Vertical</h3>
-                  <p>Use this version for portrait layouts, posters, and stacked lockups.</p>
-                  <div class="brand-kit-logo-card__actions">
-                    <a class="button button--secondary" href="./images/hu/Official-vertical.jpg" download>JPG Download</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="card brand-kit-logo-card">
-                <div class="brand-kit-logo-card__preview" aria-label="HackUnion black logo preview">
-                  <img src="./images/hu/Black.jpg" alt="HackUnion black logo" loading="lazy" decoding="async" />
-                </div>
-                <div class="brand-kit-logo-card__body">
-                  <h3>HackUnion Black Variant</h3>
-                  <p>Use on light backgrounds where a strong monochrome logo is needed.</p>
-                  <div class="brand-kit-logo-card__actions">
-                    <a class="button button--secondary" href="./images/hu/Black.jpg" download>JPG Download</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="card brand-kit-logo-card">
-                <div class="brand-kit-logo-card__preview" aria-label="HackUnion white logo preview">
-                  <img src="./images/hu/White.jpg" alt="HackUnion white logo" loading="lazy" decoding="async" />
-                </div>
-                <div class="brand-kit-logo-card__body">
-                  <h3>HackUnion White Variant</h3>
-                  <p>Use on dark backgrounds to maintain contrast and legibility.</p>
-                  <div class="brand-kit-logo-card__actions">
-                    <a class="button button--secondary" href="./images/hu/White.jpg" download>JPG Download</a>
-                  </div>
-                </div>
-              </article>
+          </div>
+          <figure class="bk-test" data-state="">
+            <div class="bk-test__art">
+              <img src="../brand-kit-assets/hackunion-horizontal-colour.png" alt="" />
+              <span class="bk-test__clutter" aria-hidden="true">MEGA HACK 24H!! FREE SWAG!! REGISTER NOW!!</span>
             </div>
+            <figcaption aria-live="polite">
+              <strong data-bk-verdict>Use it like this</strong>
+              <span data-bk-why>Original proportions, original colours, room to breathe.</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="colours" class="bk-colours" aria-labelledby="bk-colours-title">
+          <h2 id="bk-colours-title">Colours</h2>
+          <p class="bk-lead">Select a colour to copy its HEX code.</p>
+          <h3>In the logo</h3>
+          <div class="bk-ramp">
+            <button type="button" data-copy-hex="#6EE7E0" style="--c: #6ee7e0"><span>Teal light</span>#6EE7E0</button>
+            <button type="button" data-copy-hex="#34CBC4" style="--c: #34cbc4"><span>Teal</span>#34CBC4</button>
+            <button type="button" data-copy-hex="#0EA5A0" style="--c: #0ea5a0"><span>Teal deep</span>#0EA5A0</button>
+            <button type="button" data-copy-hex="#FFD36A" style="--c: #ffd36a"><span>Orange light</span>#FFD36A</button>
+            <button type="button" data-copy-hex="#FDA01F" style="--c: #fda01f"><span>Orange</span>#FDA01F</button>
+            <button type="button" data-copy-hex="#F57C01" style="--c: #f57c01"><span>Orange deep</span>#F57C01</button>
+          </div>
+          <h3>On the website and print</h3>
+          <div class="bk-ramp bk-ramp--site">
+            <button type="button" data-copy-hex="#0E2028" style="--c: #0e2028; --t: #f2f0e6"><span>Ink</span>#0E2028</button>
+            <button type="button" data-copy-hex="#F2F0E6" style="--c: #f2f0e6"><span>Ivory</span>#F2F0E6</button>
+            <button type="button" data-copy-hex="#83DDE0" style="--c: #83dde0"><span>Cyan</span>#83DDE0</button>
+            <button type="button" data-copy-hex="#E77C50" style="--c: #e77c50"><span>Clay orange</span>#E77C50</button>
+            <button type="button" data-copy-hex="#B9C9C7" style="--c: #b9c9c7"><span>Mist</span>#B9C9C7</button>
           </div>
         </section>
 
-        <section id="obw-logos" class="section" aria-labelledby="obw-logos-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">OpenBuild Week Logos</p>
-              <h2 id="obw-logos-title" class="section-header__title">Official OpenBuild Week logo assets.</h2>
-              <p class="section-header__text">Use OBW logos for campaign assets, registration announcements, hackathon communication, and partner references.</p>
-            </div>
-
-            <div class="brand-kit-logo-grid" data-stagger>
-              <article class="card brand-kit-logo-card">
-                <div class="brand-kit-logo-card__preview" aria-label="OpenBuild Week logo preview">
-                  <img src="../images/obw-logo.png" alt="OpenBuild Week logo preview" loading="lazy" decoding="async" />
-                </div>
-                <div class="brand-kit-logo-card__body">
-                  <h3>OpenBuild Week Primary Logo</h3>
-                  <p>Use this logo for all official OpenBuild Week collateral and campaign placements.</p>
-                  <div class="brand-kit-logo-card__actions">
-                    <a class="button button--secondary" href="./obw-logo.svg" download>SVG Download</a>
-                    <a class="button button--secondary" href="../images/obw-logo.png" download>PNG Download</a>
-                    <a class="button button--secondary" href="../images/obw-logo.png" download>Transparent PNG</a>
-                    <a class="button button--primary" href="./obw-logos.zip" download>Download Pack</a>
-                  </div>
-                </div>
-              </article>
-            </div>
+        <section id="type" class="bk-type" aria-labelledby="bk-type-title">
+          <h2 id="bk-type-title">Type</h2>
+          <label class="bk-type__try">Type your event name to see it set
+            <input type="text" maxlength="40" value="Build night in Hyderabad" data-bk-type />
+          </label>
+          <div class="bk-spec">
+            <p class="bk-spec__sample bk-spec__sample--sans" data-bk-sample>Build night in Hyderabad</p>
+            <p class="bk-spec__meta"><a href="https://fonts.google.com/specimen/Manrope" target="_blank" rel="noopener noreferrer">Manrope</a>Headlines in 800, body text in 400 and 500.</p>
           </div>
+          <div class="bk-spec">
+            <p class="bk-spec__sample bk-spec__sample--serif" data-bk-sample>Build night in Hyderabad</p>
+            <p class="bk-spec__meta"><a href="https://fonts.google.com/specimen/Instrument+Serif" target="_blank" rel="noopener noreferrer">Instrument Serif Italic</a>A short accent line. Not for body text.</p>
+          </div>
+          <p class="bk-lead">The HackUnion wordmark is part of the logo. Use the file instead of typing it out.</p>
         </section>
 
-        <section id="brand-colors" class="section" aria-labelledby="brand-colors-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Brand Colors</p>
-              <h2 id="brand-colors-title" class="section-header__title">Official HackUnion and OBW color tokens.</h2>
-              <p class="section-header__text">Use these HEX values for UI blocks, event collaterals, social graphics, and partner co-branded designs.</p>
+        <section id="openbuildweek" class="bk-obw" aria-labelledby="bk-obw-title">
+          <div class="bk-obw__head">
+            <h2 id="bk-obw-title">OpenBuild Week has its own identity.</h2>
+            <p>It is a programme organised by HackUnion. On OpenBuild Week material, use its logo, colours and type, and never swap in HackUnion’s.</p>
+          </div>
+          <div class="bk-obw__grid">
+            <div class="bk-obw__logo">
+              <img src="../brand-kit-assets/openbuildweek-colour.png" alt="OpenBuild Week official logo" />
             </div>
-
-            <div class="brand-kit-color-grid" data-stagger>
-              <article class="card brand-kit-color-card">
-                <span class="brand-kit-color-card__swatch" style="--brand-color: #2f63e4" aria-hidden="true"></span>
-                <h3>HackUnion Primary Blue</h3>
-                <p>#2F63E4</p>
-                <button class="button button--secondary" type="button" data-copy-hex="#2F63E4">Copy HEX</button>
-              </article>
-              <article class="card brand-kit-color-card">
-                <span class="brand-kit-color-card__swatch" style="--brand-color: #2f8e7f" aria-hidden="true"></span>
-                <h3>HackUnion Secondary Teal</h3>
-                <p>#2F8E7F</p>
-                <button class="button button--secondary" type="button" data-copy-hex="#2F8E7F">Copy HEX</button>
-              </article>
-              <article class="card brand-kit-color-card">
-                <span class="brand-kit-color-card__swatch" style="--brand-color: #f56c00" aria-hidden="true"></span>
-                <h3>HackUnion Accent Orange</h3>
-                <p>#F56C00</p>
-                <button class="button button--secondary" type="button" data-copy-hex="#F56C00">Copy HEX</button>
-              </article>
-              <article class="card brand-kit-color-card">
-                <span class="brand-kit-color-card__swatch" style="--brand-color: #5b3cc4" aria-hidden="true"></span>
-                <h3>OBW Signature Violet</h3>
-                <p>#5B3CC4</p>
-                <button class="button button--secondary" type="button" data-copy-hex="#5B3CC4">Copy HEX</button>
-              </article>
-              <article class="card brand-kit-color-card">
-                <span class="brand-kit-color-card__swatch" style="--brand-color: #ff5f1f" aria-hidden="true"></span>
-                <h3>OBW Accent Orange</h3>
-                <p>#FF5F1F</p>
-                <button class="button button--secondary" type="button" data-copy-hex="#FF5F1F">Copy HEX</button>
-              </article>
-              <article class="card brand-kit-color-card">
-                <span class="brand-kit-color-card__swatch" style="--brand-color: #0b1220" aria-hidden="true"></span>
-                <h3>Text / Contrast Ink</h3>
-                <p>#0B1220</p>
-                <button class="button button--secondary" type="button" data-copy-hex="#0B1220">Copy HEX</button>
-              </article>
+            <div class="bk-obw__info">
+              <p class="bk-obw__motto">Build. Share. Change.</p>
+              <div class="bk-obw__colours">
+                <button type="button" data-copy-hex="#6107FF" style="--c: #6107ff; --t: #fff"><span>Violet</span>#6107FF</button>
+                <button type="button" data-copy-hex="#FF5F1F" style="--c: #ff5f1f"><span>Orange</span>#FF5F1F</button>
+                <button type="button" data-copy-hex="#000000" style="--c: #000; --t: #fff"><span>Black</span>#000000</button>
+                <button type="button" data-copy-hex="#F4F1FF" style="--c: #f4f1ff"><span>Surface</span>#F4F1FF</button>
+              </div>
+              <p class="bk-obw__fonts">Type: <a href="https://fonts.google.com/specimen/Sora" target="_blank" rel="noopener noreferrer">Sora</a> for headings and text, <a class="is-mono" href="https://fonts.google.com/specimen/IBM+Plex+Mono" target="_blank" rel="noopener noreferrer">IBM Plex Mono</a> for details.</p>
+              <p>Keep the logo on white or a very light background, in its original colours.</p>
+              <div class="bk-obw__actions">
+                <a class="bk-obw__btn" href="../brand-kit-assets/openbuildweek-colour.png" data-bk-obw-logo-download download="openbuildweek-colour.png">Download PNG</a>
+                <a class="bk-obw__btn bk-obw__btn--line" href="../brand-kit-assets/obw-logos.zip" data-bk-obw-archive download>Download ZIP</a>
+                <a class="bk-obw__link" href="../openbuildweek/">Visit OpenBuild Week</a>
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="logo-usage" class="section" aria-labelledby="logo-usage-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Logo Usage</p>
-              <h2 id="logo-usage-title" class="section-header__title">Do's and don'ts for using HackUnion marks.</h2>
-              <p class="section-header__text">Follow these simple rules to keep all HackUnion and OpenBuild Week communication consistent and recognizable.</p>
-            </div>
-
-            <div class="brand-kit-usage-grid" data-stagger>
-              <article class="card brand-kit-usage-card brand-kit-usage-card--correct">
-                <h3><span data-lucide="badge-check"></span> Correct usage</h3>
-                <ul>
-                  <li>Maintain clear space around the logo.</li>
-                  <li>Use only official brand colors.</li>
-                  <li>Preserve original proportions.</li>
-                </ul>
-              </article>
-
-              <article class="card brand-kit-usage-card brand-kit-usage-card--incorrect">
-                <h3><span data-lucide="octagon-x"></span> Incorrect usage</h3>
-                <ul>
-                  <li>Do not stretch or squash the logo.</li>
-                  <li>Do not rotate the logo.</li>
-                  <li>Do not recolor the logo.</li>
-                  <li>Do not add shadows, glows, or effects.</li>
-                  <li>Do not crop or partially hide the logo.</li>
-                </ul>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="downloads" class="section" aria-labelledby="downloads-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Downloads</p>
-              <h2 id="downloads-title" class="section-header__title">Download curated brand packages.</h2>
-              <p class="section-header__text">Choose a ready-to-use package based on what you are building. These bundles are optimized for quick team handoff.</p>
-            </div>
-
-            <div class="brand-kit-download-grid" data-stagger>
-              <article class="card brand-kit-download-card">
-                <h3>Complete Brand Kit (.zip)</h3>
-                <p>Everything in one package: HackUnion + OBW logos and quick usage resources.</p>
-                <a class="button button--primary" href="./hackunion-brand-kit.zip" download>Download .zip</a>
-              </article>
-              <article class="card brand-kit-download-card">
-                <h3>HackUnion Logos</h3>
-                <p>HackUnion primary logo exports in SVG and PNG formats.</p>
-                <a class="button button--primary" href="./hackunion-logos.zip" download>Download .zip</a>
-              </article>
-              <article class="card brand-kit-download-card">
-                <h3>OBW Logos</h3>
-                <p>OpenBuild Week primary logo exports in SVG and PNG formats.</p>
-                <a class="button button--primary" href="./obw-logos.zip" download>Download .zip</a>
-              </article>
-              <article class="card brand-kit-download-card">
-                <h3>Social Media Assets</h3>
-                <p>Starter visual assets for social announcements and campaign posts.</p>
-                <a class="button button--primary" href="./social-media-assets.zip" download>Download .zip</a>
-              </article>
-              <article class="card brand-kit-download-card">
-                <h3>Presentation Template</h3>
-                <p>A starter file for decks and sponsor presentations.</p>
-                <a class="button button--secondary" href="./presentation-template.zip" download>Download .zip</a>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="brand-resources" class="section" aria-labelledby="brand-resources-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Brand Resources</p>
-              <h2 id="brand-resources-title" class="section-header__title">Additional references and support.</h2>
-              <p class="section-header__text">Use these resources for approvals, partnership branding, and communication support.</p>
-            </div>
-
-            <div class="brand-kit-resource-grid" data-stagger>
-              <article class="card brand-kit-resource-card">
-                <h3>Brand Support Email</h3>
-                <p>Need permission, custom lockups, or edge-case guidance?</p>
-                <a class="button button--secondary" href="mailto:hackunion17@gmail.com?subject=HackUnion%20Brand%20Support">Contact Team</a>
-              </article>
-              <article class="card brand-kit-resource-card">
-                <h3>OpenBuild Week Program</h3>
-                <p>Reference the OBW page for campaign context and event positioning.</p>
-                <a class="button button--secondary" href="../openbuildweek/">View OBW Page</a>
-              </article>
-              <article class="card brand-kit-resource-card">
-                <h3>HackUnion Repository</h3>
-                <p>Track website updates, assets, and implementation improvements.</p>
-                <a class="button button--secondary" href="https://github.com/vasay/HU-New" target="_blank" rel="noreferrer">View Repository</a>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="faq" class="section brand-kit-faq" aria-labelledby="faq-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">FAQ</p>
-              <h2 id="faq-title" class="section-header__title">Common brand usage questions.</h2>
-            </div>
-
-            <div class="accordion brand-kit-faq__accordion" data-accordion data-accordion-single>
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="brand-faq-trigger-1" aria-expanded="true" aria-controls="brand-faq-panel-1" data-accordion-button>
-                  <span>Can I use the HackUnion logo?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="brand-faq-panel-1" role="region" aria-labelledby="brand-faq-trigger-1">
-                  <p>Yes. You can use official HackUnion logos for relevant community, educational, and ecosystem initiatives aligned with HackUnion values.</p>
-                </div>
-              </article>
-
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="brand-faq-trigger-2" aria-expanded="false" aria-controls="brand-faq-panel-2" data-accordion-button>
-                  <span>Can I use it for community events?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="brand-faq-panel-2" role="region" aria-labelledby="brand-faq-trigger-2" hidden>
-                  <p>Yes. Community events, campus sessions, and partner collaborations can use approved logo assets where HackUnion or OBW is involved.</p>
-                </div>
-              </article>
-
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="brand-faq-trigger-3" aria-expanded="false" aria-controls="brand-faq-panel-3" data-accordion-button>
-                  <span>Can I modify the logo?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="brand-faq-panel-3" role="region" aria-labelledby="brand-faq-trigger-3" hidden>
-                  <p>No. Do not stretch, rotate, recolor, crop, or apply visual effects to logo assets. Always use official files as provided.</p>
-                </div>
-              </article>
-
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="brand-faq-trigger-4" aria-expanded="false" aria-controls="brand-faq-panel-4" data-accordion-button>
-                  <span>Who do I contact for brand-related questions?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="brand-faq-panel-4" role="region" aria-labelledby="brand-faq-trigger-4" hidden>
-                  <p>Email <a href="mailto:hackunion17@gmail.com">hackunion17@gmail.com</a> for approvals, media usage, sponsorship kits, and branding clarifications.</p>
-                </div>
-              </article>
-            </div>
+        <section id="questions" class="bk-faq" aria-labelledby="bk-faq-title">
+          <h2 id="bk-faq-title">Questions</h2>
+          <div>
+            <details><summary>Can I use the HackUnion logo?</summary><p>Yes. You can use official HackUnion logo assets for community, educational, and ecosystem initiatives that align with HackUnion values.</p></details>
+            <details><summary>Can I use it for community events?</summary><p>Yes, for community-led events and collaborations where HackUnion is a participant, partner, or organizer.</p></details>
+            <details><summary>Can I modify the logo?</summary><p>No. Do not stretch, recolor, rotate, crop, or apply effects to official logos.</p></details>
+            <details><summary>Who do I contact for brand-related questions?</summary><p>Email hackunion17@gmail.com for approvals, edge cases, press requests, and sponsorship branding support.</p></details>
+            <p class="bk-faq__more">Need a vector file or something that isn’t here? <a href="mailto:hackunion17@gmail.com?subject=HackUnion%20Brand%20Support">Email the team</a>.</p>
           </div>
         </section>
       </main>

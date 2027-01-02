@@ -148,10 +148,7 @@
     data-seo-image="https://hackunion.in/og/hackunion-home.svg"
     data-seo-url="https://hackunion.in/coc"
   >
-    <div class="coc-reading-progress" aria-hidden="true">
-      <span class="coc-reading-progress__bar" data-reading-progress></span>
-    </div>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-shell">
       <header class="site-header" data-site-header>
         <div class="container site-header__inner">
@@ -166,7 +163,7 @@
             <ul class="site-nav__list" data-nav-list data-nav-static>
               <li><a class="site-nav__link" href="../">Home</a></li>
               <li><a class="site-nav__link" href="../blogs/">Blogs</a></li>
-              <li><a class="site-nav__link" href="../#experiences">Events</a></li>
+              <li><a class="site-nav__link" href="../events/">Events</a></li>
               <li><a class="site-nav__link" href="../openbuildweek/">OpenBuild Week</a></li>
               <li><a class="site-nav__link" href="../about/">About</a></li>
             </ul>
@@ -191,396 +188,89 @@
         </div>
       </header>
 
-      <main id="main-content" class="site-main">
-        <section class="hero section coc-hero" aria-labelledby="coc-title">
-          <div class="container container--wide coc-hero__inner">
-            <div class="hero__content stack stack--lg">
-              <p class="eyebrow hero__eyebrow">Community Guidelines</p>
-              <h1 id="coc-title" class="hero__title">Code of Conduct</h1>
-              <p class="coc-hero__tagline">A welcoming community is built by everyone.</p>
-              <p class="hero__text">
-                HackUnion is committed to creating a safe, inclusive, respectful, and collaborative environment where everyone can learn, build, and grow together.
-              </p>
-              <div class="hero__actions">
-                <a class="button button--primary" href="#reporting">Report an Issue</a>
-                <a class="button button--secondary" href="#help">Contact Organizers</a>
-              </div>
+            <main id="main-content" class="site-main cc">
+        <section class="cc-hero">
+          <div class="cc-hero__copy">
+            <h1>Different people. <em>One community.</em></h1>
+            <p>HackUnion is open to everyone who wants to learn and build, whatever your age, gender identity, ethnicity, religion, nationality, disability, background, education or experience level.</p>
+            <p class="cc-hello" aria-label="Welcome" data-cc-hello><span lang="en">Welcome</span></p>
+            <div class="cc-actions">
+              <a class="cc-button" href="#reporting">Report an incident</a>
+              <a class="cc-button cc-button--ghost" href="#standards">Read the code</a>
             </div>
-            <aside class="card coc-hero__aside" aria-label="Code of Conduct quick summary" data-animate>
-              <h2>Why this matters</h2>
-              <p>Great communities are built on trust, respect, and accountability.</p>
-              <p>This page explains the standards we follow and how we respond when concerns are raised.</p>
-            </aside>
+          </div>
+          <div class="cc-circle">
+            <svg data-cc-net viewBox="0 0 600 600" role="img" aria-label="Many different shapes linking into one network"></svg>
+            <button type="button" class="cc-button cc-button--ghost" data-cc-add>Add yourself to the circle</button>
+            <p data-cc-count role="status">Every shape is different. Each one connects.</p>
           </div>
         </section>
 
-        <section id="tldr" class="section section--compact" aria-labelledby="tldr-title">
-          <div class="container container--wide">
-            <article class="card coc-summary" data-animate>
-              <h2 id="tldr-title">TL;DR</h2>
-              <ul class="coc-summary__list" aria-label="Code of Conduct summary points">
-                <li>🤝 Respect everyone</li>
-                <li>🌍 Welcome everyone</li>
-                <li>💡 Learn and share</li>
-                <li>🚀 Build together</li>
-                <li>❤️ Support one another</li>
-                <li>🚫 No harassment, bullying, discrimination, or hate speech</li>
-                <li>🎯 Keep discussions constructive</li>
-                <li>📢 Report issues to organizers</li>
-              </ul>
-              <p class="coc-summary__closing">
-                In short: Be kind, be respectful, and help us build an amazing community together.
-              </p>
-            </article>
-          </div>
+        <section class="cc-pledge" aria-labelledby="cc-pledge-title">
+          <h2 id="cc-pledge-title">Our <em>pledge</em></h2>
+          <p data-cc-words>We are committed to making participation in our community a harassment-free experience for everyone, and to building a place where every builder can learn openly, collaborate safely and contribute with confidence.</p>
         </section>
 
-        <section id="pledge" class="section" aria-labelledby="pledge-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Our Pledge</p>
-              <h2 id="pledge-title" class="section-header__title">Our Pledge</h2>
-            </div>
-            <article class="card coc-placeholder" data-animate>
-              <p>
-                HackUnion is committed to making participation in our community a harassment-free experience for everyone, regardless of age, ethnicity, disability,
-                gender identity, background, education, nationality, religion, experience level, or any other personal characteristic.
-              </p>
-              <p>
-                We are building a community where every builder can learn openly, collaborate safely, and contribute with confidence.
-              </p>
-            </article>
+        <section class="cc-standards" id="standards" aria-labelledby="cc-standards-title">
+          <h2 id="cc-standards-title">Do this, <em>not that</em></h2>
+          <ul class="cc-pairs">
+            <li data-cc-reveal><p><strong>Do</strong> Explain things without making someone feel small.</p><p><strong>Don’t</strong> Mock a beginner’s question.</p></li>
+            <li data-cc-reveal><p><strong>Do</strong> Welcome newcomers and bring them into the conversation.</p><p><strong>Don’t</strong> Form closed circles that shut people out.</p></li>
+            <li data-cc-reveal><p><strong>Do</strong> Disagree with the idea and say why.</p><p><strong>Don’t</strong> Attack the person.</p></li>
+            <li data-cc-reveal><p><strong>Do</strong> Use names and pronouns the way people give them.</p><p><strong>Don’t</strong> Joke about someone’s identity, background or accent.</p></li>
+            <li data-cc-reveal><p><strong>Do</strong> Ask before taking a photo of someone or sharing their details.</p><p><strong>Don’t</strong> Publish private information or screenshots without consent.</p></li>
+            <li data-cc-reveal><p><strong>Do</strong> Give credit to the people you build with.</p><p><strong>Don’t</strong> Present someone else’s work as yours.</p></li>
+            <li data-cc-reveal><p><strong>Do</strong> Respect a “no” the first time.</p><p><strong>Don’t</strong> Keep messaging, following or touching someone who hasn’t agreed.</p></li>
+          </ul>
+          <div class="cc-lists">
+            <div><h3>What we encourage</h3><ul class="cc-tags cc-tags--good"><li>Respect everyone</li><li>Show empathy</li><li>Welcome newcomers</li><li>Share knowledge</li><li>Give constructive feedback</li><li>Accept feedback gracefully</li><li>Encourage learning</li><li>Build together</li><li>Support fellow builders</li><li>Celebrate others’ success</li></ul></div>
+            <div><h3>What we don’t accept</h3><ul class="cc-tags cc-tags--bad"><li>Harassment</li><li>Sexual harassment</li><li>Hate speech</li><li>Bullying</li><li>Discrimination</li><li>Personal attacks</li><li>Trolling</li><li>Threats</li><li>Violence</li><li>Doxxing</li><li>Publishing private information</li><li>Offensive content</li><li>Spam</li><li>Deliberately disrupting events</li></ul></div>
           </div>
+          <p>This list is not exhaustive. Any behaviour that harms safety, trust or participation may lead to action.</p>
         </section>
 
-        <section id="standards" class="section" aria-labelledby="standards-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Our Standards</p>
-              <h2 id="standards-title" class="section-header__title">Our Standards</h2>
-            </div>
-            <div class="coc-standards-grid" data-stagger>
-              <article class="card coc-checklist coc-standards-card">
-                <h3>Positive Behaviour</h3>
-                <ul>
-                  <li>Respect everyone</li>
-                  <li>Show empathy</li>
-                  <li>Welcome newcomers</li>
-                  <li>Share knowledge</li>
-                  <li>Give constructive feedback</li>
-                  <li>Accept feedback gracefully</li>
-                  <li>Encourage learning</li>
-                  <li>Build together</li>
-                  <li>Support fellow builders</li>
-                  <li>Celebrate others' success</li>
-                </ul>
-              </article>
-
-              <article class="card coc-standards-card coc-standards-card--warning">
-                <h3>Unacceptable Behaviour</h3>
-                <ul class="coc-plain-list">
-                  <li>Harassment</li>
-                  <li>Hate speech</li>
-                  <li>Bullying</li>
-                  <li>Discrimination</li>
-                  <li>Sexual harassment</li>
-                  <li>Personal attacks</li>
-                  <li>Trolling</li>
-                  <li>Publishing private information</li>
-                  <li>Threats</li>
-                  <li>Violence</li>
-                  <li>Offensive content</li>
-                  <li>Spam</li>
-                  <li>Doxxing</li>
-                  <li>Deliberately disrupting events</li>
-                </ul>
-                <p class="coc-note coc-note--inline">This list is not exhaustive. Any behavior that harms safety, trust, or participation may lead to action.</p>
-              </article>
-            </div>
+        <section class="cc-report" id="reporting" aria-labelledby="cc-report-title">
+          <div>
+            <h2 id="cc-report-title">Report an <em>incident</em></h2>
+            <p>If you experienced or saw something that breaks this code, tell us as soon as you can. Reports are handled respectfully and confidentially whenever possible, and we do not tolerate retaliation against anyone who reports in good faith.</p>
+            <p class="cc-urgent"><strong>Is someone in danger right now?</strong> Call <a href="tel:112">112</a> first, then find an organiser.</p>
+            <p id="help">Email <a href="mailto:hackunion17@gmail.com">hackunion17@gmail.com</a> directly, or ask a question on <a href="https://discord.gg/5muK7twxta" target="_blank" rel="noreferrer">Discord</a>. Don’t post incident details in public channels.</p>
           </div>
+          <form data-cc-form>
+            <label>What happened? <span>Required</span><textarea name="what" rows="5" maxlength="1200" required></textarea></label>
+            <label>Where?<select name="where"><option value="">Choose a space</option><option>Meetups</option><option>Workshops</option><option>Hackathons</option><option>OpenBuild Week</option><option>Discord</option><option>WhatsApp</option><option>GitHub</option><option>LinkedIn</option><option>Instagram</option><option>X</option><option>Community calls</option><option>Online events</option><option>Offline events</option><option>Somewhere else</option></select></label>
+            <label>When?<input name="when" type="text" maxlength="80" placeholder="For example: 3 September, afternoon"></label>
+            <label>Who was involved? <span>Optional</span><input name="who" type="text" maxlength="160"></label>
+            <label>How should we contact you? <span>Optional</span><input name="contact" type="text" maxlength="160"></label>
+            <div class="cc-actions">
+              <button type="submit" class="cc-button">Open in my email</button>
+              <button type="button" class="cc-button cc-button--ghost" data-cc-copy>Copy report</button>
+            </div>
+            <p class="cc-note">This page does not send or store anything. Your report goes only when you send the email.</p>
+            <p data-cc-status role="status"></p>
+            <a data-cc-anon-link hidden target="_blank" rel="noopener noreferrer">Report anonymously instead</a>
+            <noscript><p>Please email hackunion17@gmail.com with what happened, where and when.</p></noscript>
+          </form>
         </section>
 
-        <section id="responsibilities" class="section" aria-labelledby="responsibilities-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Responsibilities</p>
-              <h2 id="responsibilities-title" class="section-header__title">Responsibilities</h2>
-            </div>
-            <article class="card coc-placeholder" data-animate>
-              <p>
-                Organizers, moderators, volunteers, and community leaders are responsible for maintaining a welcoming, respectful, and inclusive environment across
-                all HackUnion spaces.
-              </p>
-              <p>
-                They may remove content, pause participation, or take any appropriate action when behavior conflicts with this Code of Conduct.
-              </p>
-            </article>
-          </div>
+        <section class="cc-ladder" aria-labelledby="cc-ladder-title">
+          <h2 id="cc-ladder-title">What we <em>do about it</em></h2>
+          <ol>
+            <li data-cc-reveal style="--step:0"><b>1</b><h3>Correction</h3><p>A friendly reminder and practical guidance.</p><p>Verbal or written correction with clear expectations.</p></li>
+            <li data-cc-reveal style="--step:1"><b>2</b><h3>Warning</h3><p>If behaviour continues or is more serious, a formal warning is issued and documented.</p><p>Official warning and close monitoring.</p></li>
+            <li data-cc-reveal style="--step:2"><b>3</b><h3>Temporary suspension</h3><p>Access may be paused for a set period to prevent further harm.</p><p>Temporary removal from sessions, channels or activities.</p></li>
+            <li data-cc-reveal style="--step:3"><b>4</b><h3>Permanent removal</h3><p>For severe or repeated violations.</p><p>Permanent removal from all official HackUnion spaces.</p></li>
+          </ol>
+          <p>Every incident is reviewed individually, based on context, severity and community safety. Organisers, moderators, volunteers and community leaders may remove content, pause participation or take other appropriate action.</p>
         </section>
 
-        <section id="scope" class="section" aria-labelledby="scope-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Scope</p>
-              <h2 id="scope-title" class="section-header__title">Scope</h2>
-            </div>
-            <div class="coc-grid coc-grid--four" data-stagger>
-              <article class="card coc-scope-card"><span data-lucide="users"></span><h3>Meetups</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="presentation"></span><h3>Workshops</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="trophy"></span><h3>Hackathons</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="calendar-days"></span><h3>OpenBuild Week</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="messages-square"></span><h3>Discord</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="message-circle"></span><h3>WhatsApp</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="github"></span><h3>GitHub</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="linkedin"></span><h3>LinkedIn</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="instagram"></span><h3>Instagram</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="twitter"></span><h3>X</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="megaphone"></span><h3>Community Calls</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="monitor"></span><h3>Online Events</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="map-pin"></span><h3>Offline Events</h3></article>
-              <article class="card coc-scope-card"><span data-lucide="sparkles"></span><h3>Any official HackUnion activity</h3></article>
-            </div>
-          </div>
-        </section>
-
-        <section id="reporting" class="section" aria-labelledby="reporting-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Reporting</p>
-              <h2 id="reporting-title" class="section-header__title">Reporting</h2>
-            </div>
-            <article class="card coc-placeholder" data-animate>
-              <p>
-                If you experience or witness behavior that violates this Code of Conduct, please report it to the HackUnion organizing team as soon as possible.
-              </p>
-              <p>
-                Reports are handled respectfully and confidentially whenever possible. We do not tolerate retaliation against anyone who raises a concern in good faith.
-              </p>
-              <div class="coc-report__actions">
-                <a class="button button--primary" href="mailto:hackunion17@gmail.com?subject=Code%20of%20Conduct%20Report">Report an Issue</a>
-                <a class="button button--secondary" href="mailto:hackunion17@gmail.com?subject=Code%20of%20Conduct%20Help">Contact Organizers</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section id="help" class="section coc-help" aria-labelledby="help-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Need Help</p>
-              <h2 id="help-title" class="section-header__title">Need Help?</h2>
-            </div>
-            <article class="card coc-help__panel" data-animate>
-              <p>If you need support, our team is here to help. Reach out to the right point of contact below.</p>
-              <div class="coc-grid coc-grid--three coc-contacts" data-stagger>
-                <article class="card coc-contact-card">
-                  <h3>Community Lead</h3>
-                  <p><a href="mailto:hackunion17@gmail.com">hackunion17@gmail.com</a></p>
-                </article>
-                <article class="card coc-contact-card">
-                  <h3>Event Lead</h3>
-                  <p><a href="mailto:hackunion17@gmail.com">hackunion17@gmail.com</a></p>
-                </article>
-                <article class="card coc-contact-card">
-                  <h3>General Support</h3>
-                  <p><a href="mailto:hackunion17@gmail.com">hackunion17@gmail.com</a></p>
-                </article>
-              </div>
-              <div class="coc-help__actions">
-                <a class="button button--primary" href="mailto:hackunion17@gmail.com">Email</a>
-                <a class="button button--secondary" href="https://discord.gg/5muK7twxta" target="_blank" rel="noopener noreferrer">Discord</a>
-                <a class="button button--secondary" href="mailto:hackunion17@gmail.com?subject=Code%20of%20Conduct%20Report">Report Issue</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section id="enforcement" class="section" aria-labelledby="enforcement-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Enforcement</p>
-              <h2 id="enforcement-title" class="section-header__title">Enforcement</h2>
-            </div>
-            <div class="coc-enforcement-timeline" data-stagger aria-label="Enforcement timeline">
-              <article class="card coc-enforcement-step">
-                <p class="coc-enforcement-step__meta">Step 1</p>
-                <h3>Correction</h3>
-                <p>We start with a friendly reminder and practical guidance so members can correct behavior quickly.</p>
-                <p><strong>Community Impact:</strong> Helps restore respectful interaction early.</p>
-                <p><strong>Possible Consequence:</strong> Verbal or written correction with clear expectations.</p>
-              </article>
-
-              <article class="card coc-enforcement-step">
-                <p class="coc-enforcement-step__meta">Step 2</p>
-                <h3>Warning</h3>
-                <p>If behavior continues or is more serious, a formal warning is issued and documented.</p>
-                <p><strong>Community Impact:</strong> Protects trust and signals accountability.</p>
-                <p><strong>Possible Consequence:</strong> Official warning and close monitoring.</p>
-              </article>
-
-              <article class="card coc-enforcement-step">
-                <p class="coc-enforcement-step__meta">Step 3</p>
-                <h3>Temporary Suspension</h3>
-                <p>Access may be paused for a defined period from events or community spaces to prevent further harm.</p>
-                <p><strong>Community Impact:</strong> Creates breathing room and improves safety.</p>
-                <p><strong>Possible Consequence:</strong> Temporary removal from sessions, channels, or activities.</p>
-              </article>
-
-              <article class="card coc-enforcement-step">
-                <p class="coc-enforcement-step__meta">Step 4</p>
-                <h3>Permanent Removal</h3>
-                <p>Severe or repeated violations may result in a permanent ban from HackUnion activities.</p>
-                <p><strong>Community Impact:</strong> Preserves long-term safety and community standards.</p>
-                <p><strong>Possible Consequence:</strong> Permanent removal from all official HackUnion spaces.</p>
-              </article>
-            </div>
-            <p class="coc-note" data-animate>Every incident is reviewed individually, based on context, severity, and community safety.</p>
-          </div>
-        </section>
-
-        <section class="section coc-commitment" aria-labelledby="commitment-title">
-          <div class="container container--wide">
-            <article class="card coc-commitment__panel" data-animate>
-              <h2 id="commitment-title">Our Commitment</h2>
-              <p>HackUnion exists to empower builders.</p>
-              <p>
-                We are committed to creating a welcoming, inclusive, respectful, collaborative and safe environment where everyone has an opportunity to learn and
-                grow.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section id="faq" class="section coc-faq" aria-labelledby="faq-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">FAQ</p>
-              <h2 id="faq-title" class="section-header__title">FAQ</h2>
-            </div>
-            <div class="accordion coc-faq__accordion" data-accordion data-accordion-single>
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="coc-faq-trigger-1" aria-expanded="true" aria-controls="coc-faq-panel-1" data-accordion-button>
-                  <span>Who does this Code of Conduct apply to?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="coc-faq-panel-1" role="region" aria-labelledby="coc-faq-trigger-1">
-                  It applies to all official HackUnion spaces including events, online communities, and every affiliated activity listed in the Scope section.
-                </div>
-              </article>
-
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="coc-faq-trigger-2" aria-expanded="false" aria-controls="coc-faq-panel-2" data-accordion-button>
-                  <span>How do I report an issue?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="coc-faq-panel-2" role="region" aria-labelledby="coc-faq-trigger-2" hidden>
-                  Use the report button in this page, email the organizing team, or reach out through the Need Help contacts.
-                </div>
-              </article>
-
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="coc-faq-trigger-3" aria-expanded="false" aria-controls="coc-faq-panel-3" data-accordion-button>
-                  <span>Can I report anonymously?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="coc-faq-panel-3" role="region" aria-labelledby="coc-faq-trigger-3" hidden>
-                  Yes. Anonymous reports are accepted whenever possible, though contact details can help us follow up and support you better.
-                </div>
-              </article>
-
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="coc-faq-trigger-4" aria-expanded="false" aria-controls="coc-faq-panel-4" data-accordion-button>
-                  <span>What happens after I report?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="coc-faq-panel-4" role="region" aria-labelledby="coc-faq-trigger-4" hidden>
-                  Organizers review the report, assess urgency and impact, and take proportionate action while handling details respectfully and confidentially whenever
-                  possible.
-                </div>
-              </article>
-
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="coc-faq-trigger-5" aria-expanded="false" aria-controls="coc-faq-panel-5" data-accordion-button>
-                  <span>Can someone be removed?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="coc-faq-panel-5" role="region" aria-labelledby="coc-faq-trigger-5" hidden>
-                  Yes. Depending on severity and repeated violations, actions can range from warnings to temporary suspension or permanent removal.
-                </div>
-              </article>
-
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="coc-faq-trigger-6" aria-expanded="false" aria-controls="coc-faq-panel-6" data-accordion-button>
-                  <span>Who enforces this Code of Conduct?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="coc-faq-panel-6" role="region" aria-labelledby="coc-faq-trigger-6" hidden>
-                  HackUnion organizers, moderators, volunteers, and designated community leaders are responsible for enforcing this Code of Conduct.
-                </div>
-              </article>
-
-              <article class="accordion__item">
-                <button class="accordion__trigger" type="button" id="coc-faq-trigger-7" aria-expanded="false" aria-controls="coc-faq-panel-7" data-accordion-button>
-                  <span>How do I contact the organizing team?</span>
-                  <span class="accordion__icon" aria-hidden="true"></span>
-                </button>
-                <div class="accordion__panel" id="coc-faq-panel-7" role="region" aria-labelledby="coc-faq-trigger-7" hidden>
-                  Use the Need Help section on this page to email the appropriate contact, join Discord, or submit a report.
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="attribution" class="section" aria-labelledby="attribution-title">
-          <div class="container container--wide">
-            <div class="section-header" data-animate>
-              <p class="section-header__eyebrow">Attribution</p>
-              <h2 id="attribution-title" class="section-header__title">Attribution</h2>
-            </div>
-            <article class="card coc-attribution-card" data-animate>
-              <p>
-                This Code of Conduct is adapted from the Contributor Covenant, version 2.1, available at
-                <a href="https://www.contributor-covenant.org/version/2/1/code_of_conduct.html" target="_blank" rel="noopener noreferrer">
-                  https://www.contributor-covenant.org/version/2/1/code_of_conduct.html
-                  <span data-lucide="external-link" aria-hidden="true"></span>
-                </a>.
-              </p>
-              <p>Community Impact Guidelines were inspired by Mozilla's code of conduct enforcement ladder.</p>
-              <p>
-                For answers to common questions about this code of conduct, see the FAQ at
-                <a href="https://www.contributor-covenant.org/faq" target="_blank" rel="noopener noreferrer">
-                  https://www.contributor-covenant.org/faq
-                  <span data-lucide="external-link" aria-hidden="true"></span>
-                </a>.
-              </p>
-              <p>
-                Translations are available at
-                <a href="https://www.contributor-covenant.org/translations" target="_blank" rel="noopener noreferrer">
-                  https://www.contributor-covenant.org/translations
-                  <span data-lucide="external-link" aria-hidden="true"></span>
-                </a>.
-              </p>
-            </article>
-
-            <article class="card coc-doc-footer" data-animate>
-              <div class="coc-doc-footer__meta">
-                <p>Version 1.0</p>
-                <p>Last Updated: <span data-coc-last-updated>Pending</span></p>
-                <p>&copy; HackUnion Community</p>
-                <p>Built with ❤️ by the HackUnion Community</p>
-              </div>
-              <nav aria-label="Code of Conduct quick links">
-                <ul class="coc-doc-footer__links">
-                  <li><a href="../">Home</a></li>
-                  <li><a href="../brand-kit/">Brand Kit</a></li>
-                  <li><a href="../openbuildweek/">Events</a></li>
-                  <li><a href="../#community">Community</a></li>
-                  <li><a href="mailto:hackunion17@gmail.com">Contact</a></li>
-                </ul>
-              </nav>
-            </article>
-          </div>
+        <section class="cc-more">
+          <h2>Where it <em>applies</em></h2>
+          <ul class="cc-tags"><li>Meetups</li><li>Workshops</li><li>Hackathons</li><li>OpenBuild Week</li><li>Discord</li><li>WhatsApp</li><li>GitHub</li><li>LinkedIn</li><li>Instagram</li><li>X</li><li>Community calls</li><li>Online events</li><li>Offline events</li><li>Any official HackUnion activity</li></ul>
+          <h2>Common <em>questions</em></h2>
+          <details><summary>Who does this Code of Conduct apply to?</summary><p>Everyone in every official HackUnion space, online and offline.</p></details><details><summary>Can I report anonymously?</summary><p><span data-cc-anon>An email shows your address, so it is not anonymous. You can ask the organisers to keep your name confidential, or ask someone you trust to report for you.</span></p></details><details><summary>What happens after I report?</summary><p>Organisers review the report, assess urgency and impact, and take proportionate action, handling details respectfully and confidentially whenever possible.</p></details><details><summary>Can someone be removed?</summary><p>Yes. Depending on severity and repetition, action ranges from a warning to temporary suspension or permanent removal.</p></details><details><summary>Who enforces this Code of Conduct?</summary><p>HackUnion organisers, moderators, volunteers and designated community leaders.</p></details>
+          <p class="cc-credit">Adapted from the <a href="https://www.contributor-covenant.org/version/2/1/code_of_conduct.html">Contributor Covenant, version 2.1</a>. Community impact guidelines inspired by Mozilla’s enforcement ladder. <a href="https://www.contributor-covenant.org/faq">FAQ</a> and <a href="https://www.contributor-covenant.org/translations">translations</a>.</p>
+          <p class="cc-credit">Version 1.1. Last updated: 2 January 2027.</p>
         </section>
       </main>
 
@@ -702,16 +392,7 @@
         </div>
       </footer>
     </div>
-
-    <button class="button button--primary coc-help-fab" type="button" data-help-fab aria-label="Need Help? Jump to point of contact">
-      Need Help?
-    </button>
-    <button class="button button--secondary coc-top-fab" type="button" data-scroll-top aria-label="Scroll to top">
-      <span data-lucide="arrow-up" aria-hidden="true"></span>
-      <span>Top</span>
-    </button>
-
-    <script>
+<script>
       (function () {
         var MOBILE_BREAKPOINT = '(max-width: 1023px)';
 

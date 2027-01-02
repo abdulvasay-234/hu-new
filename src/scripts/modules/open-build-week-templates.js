@@ -7,25 +7,30 @@ export const sortedStops = (data) => [
   ...data.campusStops.filter((stop) => stop.isFinale)
 ];
 
-export const stopContent = (stop, data) => {
-  const title = `<time datetime="${escape(stop.dateISO)}">${escape(stop.date)}</time><h3>${escape(stop.fullName)}</h3>`;
-  if (stop.isFinale && data.finaleStatus === 'unconfirmed') return title;
-
-  const resourceLink = (url, label) => url
-    ? `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
-    : `<span>${label} unavailable</span>`;
-  const extraLinks = (stop.extraLinks || []).map((link) =>
-    `<a href="${escape(link.url)}"${link.url.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${escape(link.label)}</a>`
-  ).join('');
-  return `${title}<p>${escape(stop.format)}</p><div class="obw-stop-details">${stop.detailsHtml}</div>
-    <div class="obw-stop-links">${resourceLink(stop.galleryUrl, 'View Event Gallery')}${resourceLink(stop.certificateUrl, 'Certificates')}${extraLinks}</div>`;
-};
-
-export const renderRoadshow = (data) => sortedStops(data).map((stop, index) => `
-  <details class="obw-commit"${index === 0 ? ' open' : ''}>
-    <summary><time datetime="${escape(stop.dateISO)}">${escape(stop.date)}</time><span>${escape(stop.fullName)}</span></summary>
-    <div class="obw-commit__content">${stopContent(stop, data)}</div>
-  </details>`).join('');
+export const renderRoadshow = (data) => sortedStops(data).map((stop) => {
+  const head = `<p class="obx-date"><time datetime="${escape(stop.dateISO)}">${escape(stop.date.replace(/ 2026$/, ''))}</time></p>
+      <h3>${escape(stop.name)}</h3>`;
+  const unconfirmed = stop.isFinale && data.finaleStatus === 'unconfirmed';
+  const link = (url, label) => url
+    ? `<a href="${escape(url)}"${url.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${escape(label)}</a>`
+    : '';
+  const links = [
+    link(stop.galleryUrl, 'Photos'),
+    link(stop.certificateUrl, 'Certificates'),
+    ...(stop.extraLinks || []).map((extra) => link(extra.url, extra.label))
+  ].join('');
+  const body = unconfirmed ? '' : `<p>${escape(stop.format || '')}</p>
+      ${stop.time ? `<p class="obx-time">From ${escape(stop.time)}</p>` : ''}
+      ${links ? `<p class="obx-links">${links}</p>` : ''}`;
+  return `
+  <li class="obx-station${stop.isFinale ? ' obx-station--final' : ''}">
+    <div class="obx-ticket">${head}
+      ${body}
+      ${unconfirmed ? '' : '<span class="obx-stamp" aria-hidden="true">Visited</span>'}
+    </div>
+    <div class="obx-block" aria-hidden="true">${'<i></i>'.repeat(12)}</div>
+  </li>`;
+}).join('');
 
 export const renderPeople = (people) => people.map((person) => `
   <article class="obw-person">

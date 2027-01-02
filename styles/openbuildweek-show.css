@@ -1,0 +1,465 @@
+body.obw-v3 .obx {
+  font-family: "Sora", sans-serif;
+  line-height: 1.5;
+}
+body.obw-v3 .obx *, body.obw-v3 .obx *::before, body.obw-v3 .obx *::after {
+  box-sizing: border-box;
+}
+body.obw-v3 .obx h1, body.obw-v3 .obx h2, body.obw-v3 .obx h3, body.obw-v3 .obx p, body.obw-v3 .obx ol, body.obw-v3 .obx dl, body.obw-v3 .obx dd {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+body.obw-v3 .obx h1, body.obw-v3 .obx h2, body.obw-v3 .obx h3 {
+  color: inherit;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+body.obw-v3 .obx ol {
+  list-style: none;
+}
+body.obw-v3 .obx a {
+  color: inherit;
+}
+body.obw-v3 .obx-hero, body.obw-v3 .obx-road, body.obw-v3 .obx-receipt {
+  --violet: #6107ff;
+  --orange: #ff5f1f;
+  --surface: #f4f1ff;
+  --pad: clamp(16px, 3.5vw, 72px);
+}
+body.obw-v3 .obx-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: center;
+  gap: 48px;
+  min-height: min(92vh, 900px);
+  overflow: hidden;
+  padding: clamp(40px, 6vw, 96px) var(--pad);
+  background: var(--violet);
+  color: #fff;
+}
+body.obw-v3 .obx-hero h2 {
+  max-width: 14ch;
+  margin: 24px 0;
+  font-size: clamp(3rem, 7.6vw, 9rem);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+body.obw-v3 .obx .obx-meta {
+  font: 500 0.85rem "IBM Plex Mono", monospace;
+}
+body.obw-v3 .obx .obx-lead {
+  max-width: 46ch;
+  margin-bottom: 32px;
+  font-size: 1.15rem;
+}
+body.obw-v3 .obx .obx-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 22px;
+  transform: none;
+  border: 2px solid #000;
+  background: var(--orange);
+  color: #000;
+  box-shadow: 5px 5px 0 #000;
+  font: 600 1rem "Sora", sans-serif;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+body.obw-v3 .obx .obx-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #000;
+}
+body.obw-v3 .obx .obx-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+body.obw-v3 .obx-terminal {
+  justify-self: center;
+  width: min(100%, 420px);
+  transform: perspective(900px) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -10deg));
+  padding: 24px;
+  border: 3px solid #000;
+  background: #fff;
+  color: #000;
+  box-shadow: 16px 16px 0 #000;
+  transition: transform 0.2s;
+}
+body.obw-v3 .obx-terminal dl {
+  margin: 16px 0;
+}
+body.obw-v3 .obx-terminal dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 2px dashed #bbb;
+  font: 500 0.9rem "IBM Plex Mono", monospace;
+}
+body.obw-v3 .obx-terminal dd {
+  margin: 0;
+}
+body.obw-v3 .obx-terminal .obx-btn {
+  width: 100%;
+  justify-content: center;
+}
+body.obw-v3 .obx .obx-terminal__top {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+body.obw-v3 .obx .obx-amount {
+  margin-bottom: 16px;
+  color: var(--violet);
+  font: 600 clamp(3.6rem, 7vw, 5.5rem)/1.1 "IBM Plex Mono", monospace;
+  text-align: center;
+}
+body.obw-v3 .obx .obx-status {
+  margin-top: 18px;
+  font: 500 0.8rem "IBM Plex Mono", monospace;
+  text-align: center;
+}
+body.obw-v3 .obx-spark {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  margin: -17px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #000;
+  font-weight: 800;
+  pointer-events: none;
+  animation: obx-burst 1s cubic-bezier(0.2, 0.7, 0.5, 1) forwards;
+}
+@keyframes obx-burst {
+  to {
+    transform: translate(var(--x), var(--y)) rotate(540deg);
+    opacity: 0;
+  }
+}
+body.obw-v3 .obx-road {
+  --card: min(78vw, 380px);
+  position: relative;
+  background: #000;
+  color: #fff;
+}
+body.obw-v3 .obx-drive {
+  position: sticky;
+  top: var(--obx-top, 0px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: calc(100vh - var(--obx-top, 0px));
+  height: calc(100svh - var(--obx-top, 0px));
+  min-height: 620px;
+}
+body.obw-v3 .obx-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 28px var(--pad) 0;
+}
+body.obw-v3 .obx-hud h2 {
+  font-size: clamp(1.6rem, 4vw, 4rem);
+}
+body.obw-v3 .obx-hud p {
+  color: var(--orange);
+  font: 600 1.1rem "IBM Plex Mono", monospace;
+}
+body.obw-v3 .obx .obx-stations {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 48px;
+  width: max-content;
+  padding-inline: calc(50vw - var(--card) / 2);
+  will-change: transform;
+}
+body.obw-v3 .obx-station {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 14px;
+  width: var(--card);
+}
+body.obw-v3 .obx-ticket {
+  position: relative;
+  padding: 20px;
+  transform: translateY(24px) rotate(2deg);
+  opacity: 0.4;
+  background: #fff;
+  color: #000;
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.3s;
+}
+body.obw-v3 .obx-ticket h3 {
+  margin: 4px 0 8px;
+  font-size: 1.7rem;
+}
+body.obw-v3 .obx-ticket p {
+  font-size: 0.92rem;
+}
+body.obw-v3 .obx .obx-date {
+  color: var(--violet);
+  font: 600 1.6rem "IBM Plex Mono", monospace;
+}
+body.obw-v3 .obx .obx-time {
+  margin-top: 8px;
+  font: 500 0.8rem "IBM Plex Mono", monospace;
+}
+body.obw-v3 .obx-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 6px;
+}
+body.obw-v3 .obx-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+body.obw-v3 .obx-stamp {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  padding: 2px 10px;
+  transform: rotate(-12deg) scale(2.6);
+  border: 3px solid var(--orange);
+  color: var(--orange);
+  font: 600 0.9rem "IBM Plex Mono", monospace;
+  opacity: 0;
+  transition: 0.3s cubic-bezier(0.5, 0, 0.3, 1.5);
+}
+body.obw-v3 .obx-block {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  height: calc(var(--h, 120px) * 1.35);
+  padding: 14px 14px 0;
+  background: #1b1b1b;
+}
+body.obw-v3 .obx-block i {
+  margin-bottom: 4px;
+  background: #333;
+  transition: background-color 0.3s;
+}
+body.obw-v3 .obx-station.on .obx-ticket {
+  transform: none;
+  opacity: 1;
+}
+body.obw-v3 .obx-station.on .obx-stamp {
+  transform: rotate(-12deg);
+  opacity: 1;
+}
+body.obw-v3 .obx-station.on .obx-block {
+  background: var(--violet);
+}
+body.obw-v3 .obx-station.on .obx-block i {
+  background: #ffd9c7;
+}
+body.obw-v3 .obx-station.on .obx-block i:nth-child(3n) {
+  background: var(--orange);
+}
+body.obw-v3 .obx-station--final .obx-ticket {
+  background: var(--orange);
+}
+body.obw-v3 .obx-station--final .obx-ticket .obx-date {
+  color: #000;
+}
+body.obw-v3 .obx-station--final .obx-ticket .obx-stamp {
+  border-color: #000;
+  color: #000;
+}
+body.obw-v3 .obx-asphalt {
+  position: relative;
+  flex: none;
+  height: 92px;
+  border-top: 6px solid #fff;
+  background: #222;
+}
+body.obw-v3 .obx-asphalt::after {
+  position: absolute;
+  inset: 44px 0 auto;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #fff 0 48px, transparent 48px 96px);
+  background-position-x: var(--road, 0);
+  content: "";
+}
+body.obw-v3 .obx-coin {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% - 34px);
+  left: calc(50% - 42px);
+  display: grid;
+  width: 84px;
+  height: 84px;
+  place-items: center;
+  transform: rotate(var(--spin, 0));
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #000;
+}
+body.obw-v3 .obx-coin b {
+  font-size: 2.4rem;
+}
+body.obw-v3 .obx-station:nth-child(1) {
+  --h: 96px;
+}
+body.obw-v3 .obx-station:nth-child(2) {
+  --h: 140px;
+}
+body.obw-v3 .obx-station:nth-child(3) {
+  --h: 112px;
+}
+body.obw-v3 .obx-station:nth-child(4) {
+  --h: 168px;
+}
+body.obw-v3 .obx-station:nth-child(5) {
+  --h: 128px;
+}
+body.obw-v3 .obx-station:nth-child(6) {
+  --h: 152px;
+}
+body.obw-v3 .obx-station:nth-child(7) {
+  --h: 200px;
+}
+body.obw-v3 .obx-receipt {
+  padding: clamp(64px, 8vw, 130px) var(--pad);
+  background: var(--surface);
+  color: #000;
+  text-align: center;
+}
+body.obw-v3 .obx-receipt h2 {
+  margin-bottom: 48px;
+  font-size: clamp(2.2rem, 5.5vw, 5.5rem);
+}
+body.obw-v3 .obx-printer {
+  width: min(100%, 440px);
+  margin-inline: auto;
+}
+body.obw-v3 .obx-slot {
+  position: relative;
+  z-index: 1;
+  height: 26px;
+  border-radius: 13px;
+  background: #000;
+}
+body.obw-v3 .obx-paperclip {
+  overflow: hidden;
+  margin: -13px 18px 0;
+  padding-bottom: 24px;
+}
+body.obw-v3 .obx-paper {
+  padding: 40px 24px 24px;
+  transform: translateY(calc(-100% + var(--printed, 100%)));
+  background: #fff;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.18));
+  font-family: "IBM Plex Mono", monospace;
+}
+body.obw-v3 .obx-paper dl {
+  margin: 24px 0;
+  padding: 10px 0;
+  border-block: 2px dashed #000;
+}
+body.obw-v3 .obx-paper dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  text-align: left;
+}
+body.obw-v3 .obx-paper dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+body.obw-v3 .obx .obx-shop {
+  font-weight: 600;
+}
+body.obw-v3 .obx .obx-total {
+  font: 800 1.5rem "Sora", sans-serif;
+}
+body.obw-v3 .obx .obx-barcode {
+  height: 56px;
+  margin-top: 20px;
+  background: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px, #000 6px 7px, transparent 7px 12px, #000 12px 17px, transparent 17px 19px);
+}
+@media (max-width: 860px), (max-height: 760px) {
+  body.obw-v3 .obx-station .obx-block {
+    height: calc(var(--h) * 0.6);
+  }
+  body.obw-v3 .obx .obx-ticket {
+    padding: 14px;
+  }
+  body.obw-v3 .obx .obx-ticket h3 {
+    font-size: 1.3rem;
+  }
+  body.obw-v3 .obx .obx-date {
+    font-size: 1.25rem;
+  }
+}
+@media (max-width: 860px) {
+  body.obw-v3 .obx-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.obw-v3 .obx-terminal {
+    --rx: 0deg;
+    --ry: 0deg;
+    justify-self: start;
+    width: calc(100% - 16px);
+  }
+  body.obw-v3 .obx .obx-stations {
+    gap: 24px;
+  }
+  body.obw-v3 .obx-ticket {
+    padding: 16px;
+  }
+  body.obw-v3 .obx-ticket h3 {
+    font-size: 1.35rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.obw-v3 .obx-terminal {
+    transform: none;
+  }
+  body.obw-v3 .obx-spark {
+    animation: none;
+  }
+  body.obw-v3 .obx-road {
+    height: auto !important;
+  }
+  body.obw-v3 .obx-drive {
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 48px;
+  }
+  body.obw-v3 .obx .obx-stations {
+    width: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 32px var(--pad) 0;
+    transform: none !important;
+  }
+  body.obw-v3 .obx-station {
+    width: 100%;
+  }
+  body.obw-v3 .obx-block, body.obw-v3 .obx-asphalt {
+    display: none;
+  }
+  body.obw-v3 .obx-paper {
+    transform: none;
+  }
+}
